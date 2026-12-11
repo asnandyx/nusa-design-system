@@ -1,0 +1,6 @@
+node_modules
+dist
+storybook-static
+pnpm-lock.yaml
+packages/tokens/tokens/base/color.palette.json
+*.mdx

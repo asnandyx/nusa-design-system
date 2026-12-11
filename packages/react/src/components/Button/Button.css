@@ -1,0 +1,169 @@
+.nusa-button {
+  --nusa-button-height: var(--nusa-size-control-md);
+  --nusa-button-padding: var(--nusa-space-4);
+  --nusa-button-bg: transparent;
+  --nusa-button-bg-hover: var(--nusa-color-fill-ghost-hover);
+  --nusa-button-bg-active: var(--nusa-color-fill-ghost-active);
+  --nusa-button-fg: var(--nusa-color-text-primary);
+  --nusa-button-border: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--nusa-button-height);
+  margin: 0;
+  padding: var(--nusa-space-1) var(--nusa-button-padding);
+  border: var(--nusa-border-width-thin) solid var(--nusa-button-border);
+  border-radius: var(--nusa-radius-control);
+  background: var(--nusa-button-bg);
+  color: var(--nusa-button-fg);
+  font: var(--nusa-text-label-md);
+  text-align: center;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    background-color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard),
+    border-color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard),
+    color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard);
+}
+
+.nusa-button__content {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--nusa-space-2);
+  min-width: 0;
+}
+
+.nusa-button__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Sizes ------------------------------------------------------------------ */
+
+.nusa-button--sm {
+  --nusa-button-height: var(--nusa-size-control-sm);
+  --nusa-button-padding: var(--nusa-space-3);
+}
+
+.nusa-button--sm .nusa-button__content {
+  gap: var(--nusa-space-1-5);
+}
+
+.nusa-button--lg {
+  --nusa-button-height: var(--nusa-size-control-lg);
+  --nusa-button-padding: var(--nusa-space-5);
+  font: var(--nusa-text-label-lg);
+}
+
+.nusa-button--full {
+  display: flex;
+  width: 100%;
+}
+
+.nusa-button--icon-only {
+  width: var(--nusa-button-height);
+  padding: 0;
+}
+
+/* Variants --------------------------------------------------------------- */
+
+.nusa-button--primary {
+  --nusa-button-bg: var(--nusa-color-fill-brand-strong);
+  --nusa-button-bg-hover: var(--nusa-color-fill-brand-strong-hover);
+  --nusa-button-bg-active: var(--nusa-color-fill-brand-strong-active);
+  --nusa-button-fg: var(--nusa-color-text-on-brand);
+}
+
+.nusa-button--secondary {
+  --nusa-button-bg: var(--nusa-color-surface-raised);
+  --nusa-button-border: var(--nusa-color-border-strong);
+}
+
+.nusa-button--soft {
+  --nusa-button-bg: var(--nusa-color-fill-brand-soft);
+  --nusa-button-bg-hover: var(--nusa-color-fill-brand-soft-hover);
+  --nusa-button-bg-active: var(--nusa-color-fill-brand-soft-active);
+  --nusa-button-fg: var(--nusa-color-text-brand);
+}
+
+.nusa-button--danger {
+  --nusa-button-bg: var(--nusa-color-fill-danger-strong);
+  --nusa-button-bg-hover: var(--nusa-color-fill-danger-strong-hover);
+  --nusa-button-bg-active: var(--nusa-color-fill-danger-strong-active);
+  --nusa-button-fg: var(--nusa-color-text-on-danger);
+}
+
+/* States ----------------------------------------------------------------- */
+
+/* Hover only where a pointer can actually hover — avoids "sticky" hover on touch screens. */
+@media (hover: hover) {
+  .nusa-button:hover {
+    background: var(--nusa-button-bg-hover);
+  }
+}
+
+.nusa-button:active {
+  background: var(--nusa-button-bg-active);
+}
+
+.nusa-button:focus-visible {
+  outline: var(--nusa-border-width-thick) solid var(--nusa-color-border-focus);
+  outline-offset: 2px;
+}
+
+.nusa-button:disabled,
+.nusa-button[aria-disabled='true']:not(.nusa-button--loading) {
+  border-color: transparent;
+  background: var(--nusa-color-fill-disabled);
+  color: var(--nusa-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.nusa-button--ghost:disabled,
+.nusa-button--ghost[aria-disabled='true']:not(.nusa-button--loading) {
+  background: transparent;
+}
+
+.nusa-button--loading {
+  background: var(--nusa-button-bg);
+  cursor: progress;
+}
+
+/* Opacity (not visibility) keeps the label in the accessibility tree while loading. */
+.nusa-button--loading .nusa-button__content {
+  opacity: 0;
+}
+
+.nusa-button__spinner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Touch: grow the hit area to 44px without changing how the button looks. */
+@media (pointer: coarse) {
+  .nusa-button::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, var(--nusa-size-touch-target));
+    height: max(100%, var(--nusa-size-touch-target));
+    transform: translate(-50%, -50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nusa-button {
+    transition: none;
+  }
+}

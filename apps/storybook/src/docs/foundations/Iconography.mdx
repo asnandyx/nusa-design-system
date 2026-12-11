@@ -1,0 +1,38 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { IconGallery, stats } from '../../blocks';
+
+<Meta title="Foundations/Iconography" />
+
+# Iconography
+
+{stats.icons} icons drawn on a 24px grid with a 1.75px stroke and round joins. They inherit the
+text colour around them. Click an icon to copy its JSX.
+
+<IconGallery />
+
+## Usage
+
+```tsx
+import { Icon } from '@nusa/react';
+
+<Icon name="check-circle" />                    // decorative — hidden from screen readers
+<Icon name="warning-triangle" label="Warning" /> // meaningful — announced as "Warning"
+```
+
+| Size | Pixels | Use |
+| --- | --- | --- |
+| `sm` | 16 | Inside small buttons, badges and dense tables |
+| `md` | 20 | Default — next to 14–16px text |
+| `lg` | 24 | Stand-alone, navigation, empty states |
+
+## Guidelines
+
+- An icon next to a label that says the same thing is decorative: leave `label` empty.
+- An icon on its own needs a name. Prefer `IconButton`, which requires one.
+- Do not use an icon as the only way to tell states apart; pair it with text or colour.
+
+## Adding an icon
+
+Add an entry to `packages/react/src/components/Icon/icons.tsx`. Keep to the grid: 24×24 viewBox,
+stroke only, no fills, 2px of padding around the artwork. The `IconName` type, the `Icon`
+controls and this gallery update automatically.

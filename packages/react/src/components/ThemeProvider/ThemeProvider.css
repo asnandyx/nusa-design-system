@@ -1,0 +1,11 @@
+.nusa-theme {
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-body-md);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizelegibility;
+}
+
+.nusa-theme--surface {
+  background: var(--nusa-color-surface-base);
+}

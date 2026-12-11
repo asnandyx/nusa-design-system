@@ -1,0 +1,49 @@
+/* Storybook-only glue. Everything visual comes from the tokens. */
+
+html,
+body {
+  background: var(--nusa-color-surface-base);
+  color: var(--nusa-color-text-primary);
+}
+
+body {
+  font: var(--nusa-text-body-md);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Docs pages: story canvases sit on the token surface, whatever the docs theme. */
+.docs-story {
+  background: var(--nusa-color-surface-base);
+}
+
+.sbdocs.sbdocs-wrapper {
+  background: var(--nusa-color-surface-base);
+}
+
+.sbdocs.sbdocs-content {
+  max-width: 1040px;
+}
+
+.sbdocs .sbdocs-preview,
+.sbdocs .docblock-argstable-body,
+.sbdocs .docblock-source {
+  border-radius: 12px;
+  box-shadow: none;
+  border-color: var(--nusa-color-border-default);
+}
+
+.sbdocs h1,
+.sbdocs h2,
+.sbdocs h3,
+.sbdocs h4 {
+  font-family: var(--nusa-font-family-heading);
+  letter-spacing: -0.01em;
+}
+
+.sbdocs h2 {
+  border-bottom-color: var(--nusa-color-border-subtle);
+}
+
+.sbdocs :not(pre) > code {
+  font-family: var(--nusa-font-family-mono);
+}

@@ -1,0 +1,243 @@
+/* Shared anatomy of Checkbox, Radio and Switch.
+ *
+ * The real <input> is kept in the DOM, stretched over the visual control and made transparent.
+ * It therefore keeps native keyboard, form and screen-reader behaviour on every platform, while
+ * the sibling element draws the visuals from tokens.
+ */
+
+.nusa-choice {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--nusa-space-2);
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-body-md);
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nusa-choice--disabled {
+  color: var(--nusa-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.nusa-choice__control {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  /* Align the control with the first line of the label, whatever the line-height. */
+  margin-block: calc((1lh - 1.125rem) / 2);
+}
+
+.nusa-choice--switch .nusa-choice__control {
+  margin-block: calc((1lh - 1.25rem) / 2);
+}
+
+.nusa-choice__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+/* Touch: extend the invisible input so the hit area reaches 44px. */
+@media (pointer: coarse) {
+  .nusa-choice__input {
+    inset: 50% auto auto 50%;
+    width: max(100%, var(--nusa-size-touch-target));
+    height: max(100%, var(--nusa-size-touch-target));
+    transform: translate(-50%, -50%);
+  }
+}
+
+.nusa-choice__content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.nusa-choice__description {
+  color: var(--nusa-color-text-secondary);
+  font: var(--nusa-text-body-sm);
+}
+
+.nusa-choice--disabled .nusa-choice__description {
+  color: inherit;
+}
+
+/* Checkbox + radio box ---------------------------------------------------- */
+
+.nusa-choice__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: var(--nusa-border-width-thin) solid var(--nusa-color-border-strong);
+  border-radius: min(var(--nusa-radius-control), var(--nusa-radius-sm));
+  background: var(--nusa-color-fill-input);
+  color: var(--nusa-color-text-on-brand);
+  transition:
+    background-color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard),
+    border-color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard);
+}
+
+.nusa-choice--radio .nusa-choice__box {
+  border-radius: var(--nusa-radius-full);
+}
+
+.nusa-choice__box svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nusa-choice__check,
+.nusa-choice__dash {
+  opacity: 0;
+}
+
+.nusa-choice__dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--nusa-radius-full);
+  background: currentcolor;
+  transform: scale(0);
+  transition: transform var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .nusa-choice__input:hover:not(:disabled) + .nusa-choice__box {
+    background: var(--nusa-color-fill-input-hover);
+  }
+  .nusa-choice__input:hover:checked:not(:disabled) + .nusa-choice__box,
+  .nusa-choice__input:hover:indeterminate:not(:disabled) + .nusa-choice__box {
+    border-color: var(--nusa-color-fill-brand-strong-hover);
+    background: var(--nusa-color-fill-brand-strong-hover);
+  }
+}
+
+/* Focus comes before the state rules, which never touch the outline. */
+.nusa-choice__input:focus-visible + .nusa-choice__box {
+  outline: var(--nusa-border-width-thick) solid var(--nusa-color-border-focus);
+  outline-offset: 2px;
+}
+
+.nusa-choice__input:checked + .nusa-choice__box,
+.nusa-choice--checkbox .nusa-choice__input:indeterminate + .nusa-choice__box {
+  border-color: var(--nusa-color-fill-brand-strong);
+  background: var(--nusa-color-fill-brand-strong);
+}
+
+.nusa-choice__input:checked:not(:indeterminate) + .nusa-choice__box .nusa-choice__check,
+.nusa-choice__input:indeterminate + .nusa-choice__box .nusa-choice__dash {
+  opacity: 1;
+}
+
+.nusa-choice__input:checked + .nusa-choice__box .nusa-choice__dot {
+  transform: scale(1);
+}
+
+/* Invalid outranks checked, so the red edge stays after the user picks an option. */
+.nusa-choice--invalid .nusa-choice__input:not(:disabled) + .nusa-choice__box {
+  border-color: var(--nusa-color-border-danger);
+}
+
+/* Disabled outranks every other state, indeterminate included. */
+.nusa-choice .nusa-choice__input:disabled + .nusa-choice__box {
+  border-color: var(--nusa-color-border-default);
+  background: var(--nusa-color-fill-disabled);
+  color: var(--nusa-color-text-disabled);
+}
+
+/* Switch ----------------------------------------------------------------- */
+
+.nusa-choice__track {
+  display: inline-flex;
+  align-items: center;
+  width: 2.25rem;
+  height: 1.25rem;
+  padding: 0.125rem;
+  border-radius: var(--nusa-radius-full);
+  background: var(--nusa-color-border-strong);
+  transition: background-color var(--nusa-motion-duration-moderate)
+    var(--nusa-motion-easing-standard);
+}
+
+.nusa-choice__thumb {
+  width: 1rem;
+  height: 1rem;
+  border-radius: var(--nusa-radius-full);
+  /* Light in the light theme, dark in the dark theme: always contrasts with the track. */
+  background: var(--nusa-color-text-on-brand);
+  box-shadow: var(--nusa-elevation-raised);
+  transition: transform var(--nusa-motion-duration-moderate) var(--nusa-motion-easing-standard);
+}
+
+.nusa-choice__input:focus-visible + .nusa-choice__track {
+  outline: var(--nusa-border-width-thick) solid var(--nusa-color-border-focus);
+  outline-offset: 2px;
+}
+
+.nusa-choice__input:checked + .nusa-choice__track {
+  background: var(--nusa-color-fill-brand-strong);
+}
+
+.nusa-choice__input:checked + .nusa-choice__track .nusa-choice__thumb {
+  transform: translateX(1rem);
+}
+
+.nusa-choice__input:disabled + .nusa-choice__track {
+  background: var(--nusa-color-fill-disabled);
+}
+
+.nusa-choice__input:disabled + .nusa-choice__track .nusa-choice__thumb {
+  background: var(--nusa-color-text-disabled);
+  box-shadow: none;
+}
+
+[dir='rtl'] .nusa-choice__input:checked + .nusa-choice__track .nusa-choice__thumb {
+  transform: translateX(-1rem);
+}
+
+/* Radio group ------------------------------------------------------------ */
+
+.nusa-radio-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nusa-space-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.nusa-radio-group__legend {
+  margin-bottom: var(--nusa-space-2);
+  padding: 0;
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-label-md);
+}
+
+.nusa-radio-group__options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nusa-space-2);
+}
+
+.nusa-radio-group__options--horizontal {
+  flex-flow: row wrap;
+  gap: var(--nusa-space-2) var(--nusa-space-6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nusa-choice__box,
+  .nusa-choice__dot,
+  .nusa-choice__track,
+  .nusa-choice__thumb {
+    transition: none;
+  }
+}

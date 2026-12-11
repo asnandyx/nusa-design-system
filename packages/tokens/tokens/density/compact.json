@@ -1,0 +1,17 @@
+{
+  "$description": "Compact density — for data-dense desktop tools.",
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "sm": {
+        "$value": "24px"
+      },
+      "md": {
+        "$value": "32px"
+      },
+      "lg": {
+        "$value": "40px"
+      }
+    }
+  }
+}

@@ -1,0 +1,112 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as ThemeStories from '../../../../../packages/react/src/components/ThemeProvider/ThemeProvider.stories';
+import { BrandPalette } from '../../blocks';
+
+<Meta title="Getting started/Theming and brands" />
+
+# Theming and brands
+
+Three independent switches control how every component looks. Each is a data attribute, so it
+works with any framework and costs no JavaScript at runtime.
+
+| Attribute | Values | Controls |
+| --- | --- | --- |
+| `data-brand` | `nusa`, `lagoon`, `ember`, `orchid` | Accent palette, corner radius, heading typeface |
+| `data-theme` | `light`, `dark`, `auto` | Semantic colours and shadows. `auto` follows the operating system |
+| `data-density` | `default`, `compact` | Height of buttons, inputs and other controls |
+
+`lagoon`, `ember` and `orchid` are **sample brands** that show the range of the system. Replace
+them with your own products.
+
+<Canvas of={ThemeStories.EveryBrand} sourceState="none" />
+
+## How it works
+
+Tokens come in three tiers. Components only ever touch the last one.
+
+1. **Primitives** — the raw palette and scales: `color.indigo.600`, `space.4`, `radius.lg`.
+2. **Brand** — `color.brand.50…950` points at one primitive hue. This is the only colour a brand chooses.
+3. **Semantic** — what a value is *for*: `color.fill.brand.strong`, `color.text.secondary`,
+   `color.border.focus`. Each has a light and a dark value.
+
+Because every hue in the palette shares the same lightness ramp, step 600 of teal is as dark as
+step 600 of indigo. Swapping the brand hue therefore keeps every text/background pairing
+accessible — and a test verifies it for every brand and theme on each build.
+
+The active brand palette (try the brand switch in the toolbar):
+
+<BrandPalette />
+
+## Scoping part of a page
+
+`ThemeProvider` scopes a subtree. Scopes nest, and unset props inherit from the parent.
+
+```tsx
+import { ThemeProvider } from '@nusa/react';
+
+<ThemeProvider brand="lagoon" colorMode="dark" surface>
+  <Sidebar />
+</ThemeProvider>
+```
+
+<Canvas of={ThemeStories.EveryBrandBothModes} sourceState="none" />
+
+Without React, put **all** the attributes you want on the same element — semantic tokens are
+re-resolved on the element that carries `data-theme`:
+
+```html
+<aside data-brand="lagoon" data-theme="dark">…</aside>
+```
+
+## Adding a brand for a new product
+
+1. Create `packages/tokens/tokens/brand/<name>.json`:
+
+```json
+{
+  "color": {
+    "brand": {
+      "$type": "color",
+      "50": { "$value": "{color.violet.50}" },
+      "100": { "$value": "{color.violet.100}" },
+      "200": { "$value": "{color.violet.200}" }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": { "$value": "{radius.md}" }
+  }
+}
+```
+
+   Continue the palette for every step up to `950` (copy an existing brand file as a start).
+
+2. Run `pnpm build:tokens`. The brand appears in the CSS, the TypeScript `Brand` type, every
+   native output, the contrast tests and this Storybook's toolbar.
+
+Need a hue that is not in the palette? Add it to `scripts/generate-palette.mjs` (hue angle and
+chroma) and run `pnpm --filter @nusa/tokens palette` — it is generated on the shared lightness
+ramp, so it is accessible from the start.
+
+### What a brand may change
+
+| A brand may override | A brand may not override |
+| --- | --- |
+| `color.brand.*` | Semantic colours (`color.text.*`, `color.fill.*`…) |
+| `radius.control`, `radius.container` | Spacing and sizing scales |
+| `font.family.heading`, `font.family.body` | Component behaviour or anatomy |
+
+The build fails if a brand file touches a theme token. That guard is what keeps accessibility and
+consistency intact across products.
+
+## Component-level hooks
+
+When one instance needs a tweak, components expose a few custom properties rather than asking
+you to override their CSS:
+
+```css
+.checkout-cta {
+  --nusa-button-height: 3.5rem;
+  --nusa-button-padding: var(--nusa-space-8);
+}
+```

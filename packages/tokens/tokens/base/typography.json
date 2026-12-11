@@ -1,0 +1,183 @@
+{
+  "font": {
+    "family": {
+      "$type": "fontFamily",
+      "body": {
+        "$value": [
+          "Inter Variable",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "UI and long-form text."
+      },
+      "heading": {
+        "$value": [
+          "Plus Jakarta Sans Variable",
+          "Plus Jakarta Sans",
+          "Inter Variable",
+          "Inter",
+          "-apple-system",
+          "BlinkMacSystemFont",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "Arial",
+          "sans-serif"
+        ],
+        "$description": "Headings and display text. Brands may override."
+      },
+      "mono": {
+        "$value": [
+          "JetBrains Mono Variable",
+          "JetBrains Mono",
+          "ui-monospace",
+          "SFMono-Regular",
+          "Menlo",
+          "Consolas",
+          "monospace"
+        ],
+        "$description": "Code and tabular data."
+      }
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "regular": { "$value": 400 },
+      "medium": { "$value": 500 },
+      "semibold": { "$value": 600 },
+      "bold": { "$value": 700 }
+    }
+  },
+  "text": {
+    "$type": "typography",
+    "$description": "Text styles. On the web each one is a `font` shorthand: `font: var(--nusa-text-body-md)`.",
+    "display": {
+      "$value": {
+        "fontFamily": "{font.family.heading}",
+        "fontWeight": "{font.weight.bold}",
+        "fontSize": "48px",
+        "lineHeight": "56px",
+        "letterSpacing": "-0.02em"
+      }
+    },
+    "heading": {
+      "xl": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "32px",
+          "lineHeight": "40px",
+          "letterSpacing": "-0.015em"
+        }
+      },
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "24px",
+          "lineHeight": "32px",
+          "letterSpacing": "-0.01em"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "20px",
+          "lineHeight": "28px",
+          "letterSpacing": "-0.005em"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "letterSpacing": "0em"
+        }
+      },
+      "xs": {
+        "$value": {
+          "fontFamily": "{font.family.heading}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "letterSpacing": "0em"
+        }
+      }
+    },
+    "body": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "letterSpacing": "0em"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "letterSpacing": "0em"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "letterSpacing": "0em"
+        }
+      }
+    },
+    "label": {
+      "lg": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "16px",
+          "lineHeight": "24px",
+          "letterSpacing": "0em"
+        }
+      },
+      "md": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "14px",
+          "lineHeight": "20px",
+          "letterSpacing": "0em"
+        }
+      },
+      "sm": {
+        "$value": {
+          "fontFamily": "{font.family.body}",
+          "fontWeight": "{font.weight.medium}",
+          "fontSize": "12px",
+          "lineHeight": "16px",
+          "letterSpacing": "0em"
+        }
+      }
+    },
+    "code": {
+      "$value": {
+        "fontFamily": "{font.family.mono}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "13px",
+        "lineHeight": "20px",
+        "letterSpacing": "0em"
+      }
+    }
+  }
+}

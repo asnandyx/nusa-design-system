@@ -1,0 +1,13 @@
+node_modules
+dist
+storybook-static
+coverage
+*.tsbuildinfo
+.DS_Store
+*.log
+.vite
+
+# Native token checks
+packages/tokens/native/android/.gradle
+packages/tokens/native/android/build
+packages/tokens/native/android/.kotlin

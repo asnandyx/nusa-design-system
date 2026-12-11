@@ -1,0 +1,74 @@
+.nusa-tooltip {
+  position: relative;
+  display: inline-flex;
+}
+
+.nusa-tooltip__bubble {
+  --nusa-tooltip-gap: var(--nusa-space-2);
+
+  position: absolute;
+  z-index: var(--nusa-z-tooltip);
+  width: max-content;
+  max-width: 16rem;
+  padding: var(--nusa-space-1) var(--nusa-space-2);
+  border-radius: var(--nusa-radius-sm);
+  background: var(--nusa-color-surface-inverse);
+  color: var(--nusa-color-text-inverse);
+  font: var(--nusa-text-body-sm);
+  text-align: center;
+  box-shadow: var(--nusa-elevation-floating);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity var(--nusa-motion-duration-fast) var(--nusa-motion-easing-exit),
+    visibility 0s linear var(--nusa-motion-duration-fast);
+}
+
+.nusa-tooltip__bubble--top {
+  bottom: calc(100% + var(--nusa-tooltip-gap));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nusa-tooltip__bubble--bottom {
+  top: calc(100% + var(--nusa-tooltip-gap));
+  left: 50%;
+  transform: translateX(-50%);
+}
+.nusa-tooltip__bubble--start {
+  inset-inline-end: calc(100% + var(--nusa-tooltip-gap));
+  top: 50%;
+  transform: translateY(-50%);
+}
+.nusa-tooltip__bubble--end {
+  inset-inline-start: calc(100% + var(--nusa-tooltip-gap));
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+/* Keyboard focus shows it immediately; hover waits a beat so it does not flicker past. */
+.nusa-tooltip:has(:focus-visible) > .nusa-tooltip__bubble {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    opacity var(--nusa-motion-duration-fast) var(--nusa-motion-easing-enter),
+    visibility 0s;
+}
+
+@media (hover: hover) {
+  .nusa-tooltip:hover > .nusa-tooltip__bubble {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      opacity var(--nusa-motion-duration-fast) var(--nusa-motion-easing-enter) 400ms,
+      visibility 0s linear 400ms;
+  }
+}
+
+.nusa-tooltip.nusa-tooltip--dismissed > .nusa-tooltip__bubble {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}

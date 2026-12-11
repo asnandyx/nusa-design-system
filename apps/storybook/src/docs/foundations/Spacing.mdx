@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { TokenTable } from '../../blocks';
+
+<Meta title="Foundations/Spacing and sizing" />
+
+# Spacing and sizing
+
+## Spacing scale
+
+All spacing sits on a **4px grid**. The token number is the multiple of 4: `space.4` is 16px.
+Use it for padding, margin and gaps — through the `gap` prop of `Stack` and `Grid`, or directly.
+
+<TokenTable prefix="space" preview="space" px />
+
+### Choosing a value
+
+| Relationship | Typical spacing |
+| --- | --- |
+| Icon and its label | `space.1-5` – `space.2` |
+| Controls in a group, label and input | `space.2` – `space.3` |
+| Fields in a form, items in a list | `space.4` |
+| Sections of a card or page | `space.6` – `space.8` |
+| Page gutters | `space.4` on phones, `space.6`+ from tablets |
+
+Closer means more related. If two things need a line between them, try more space first.
+
+## Control sizes
+
+The height of buttons, inputs and selects. These tokens are what `data-density="compact"` changes.
+
+<TokenTable prefix="size.control" preview="size" px />
+
+| Density | sm | md | lg |
+| --- | --- | --- | --- |
+| `default` | 32px | 40px | 48px |
+| `compact` | 24px | 32px | 40px |
+
+## Icon sizes and touch target
+
+<TokenTable prefix="size.icon" preview="size" px />
+
+<TokenTable prefix="size.touch-target" px />

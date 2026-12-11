@@ -1,0 +1,72 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Hero, CardGrid, LinkCard, Pillar, stats } from '../blocks';
+
+<Meta title="Welcome" />
+
+<Hero>
+  Nusa is a multi-brand, cross-platform design system. One set of design tokens feeds the web,
+  iOS, Android and React Native, and one component library adapts to every brand, theme, density
+  and screen size your products need.
+</Hero>
+
+## What makes it enterprise-ready
+
+<CardGrid min="14rem">
+  <Pillar title="Multi-brand by design">
+    {stats.brands} brands ship from one codebase. A brand restyles accent colour, corner radius
+    and typeface — never behaviour — so products feel distinct yet familiar.
+  </Pillar>
+  <Pillar title="Cross-platform tokens">
+    {stats.tokens} tokens authored once in the W3C format and compiled to CSS, TypeScript, Swift,
+    Kotlin, Android XML and React Native.
+  </Pillar>
+  <Pillar title="Cross-device components">
+    Mobile-first and responsive without JavaScript. Touch targets, input zoom, safe areas and
+    hover are handled inside the components.
+  </Pillar>
+  <Pillar title="Accessible by default">
+    Every colour pairing is contrast-tested for every brand and theme on each build. Components
+    use native semantics first.
+  </Pillar>
+</CardGrid>
+
+## Try it now
+
+Use the toolbar above to switch **brand**, **theme** and **density** — every page in this
+Storybook follows, including this one. Use the **viewport** tool on any story to see it on a
+phone, a tablet or a desktop.
+
+## Start here
+
+<CardGrid>
+  <LinkCard href="./?path=/docs/getting-started-installation--docs" icon="download" title="Installation">
+    Add the packages and render your first component in five minutes.
+  </LinkCard>
+  <LinkCard href="./?path=/docs/getting-started-theming-and-brands--docs" icon="star" title="Theming and brands">
+    How brands, light and dark themes and density work — and how to add your own product.
+  </LinkCard>
+  <LinkCard href="./?path=/docs/getting-started-cross-platform-tokens--docs" icon="copy" title="Cross-platform tokens">
+    Consume the same decisions on iOS, Android and React Native.
+  </LinkCard>
+  <LinkCard href="./?path=/docs/getting-started-responsive-design--docs" icon="menu" title="Responsive design">
+    Breakpoints, responsive props and what the components do for you on touch devices.
+  </LinkCard>
+  <LinkCard href="./?path=/docs/foundations-color--docs" icon="sun" title="Foundations">
+    Colour, typography, spacing, shape, motion and icons.
+  </LinkCard>
+  <LinkCard href="./?path=/docs/components-actions-button--docs" icon="settings" title="Components">
+    Examples, props and usage guidance for every component.
+  </LinkCard>
+</CardGrid>
+
+## How the system is layered
+
+| Layer | Package | What it holds | Who changes it |
+| --- | --- | --- | --- |
+| **Tokens** | `@nusa/tokens` | Colour, type, space, shape, motion — per brand and theme | Design system team, with designers |
+| **Components** | `@nusa/react` | Accessible, responsive building blocks styled only with tokens | Design system team |
+| **Patterns** | this Storybook | Recipes that combine components into real screens | Product teams, reviewed by the system team |
+| **Products** | your apps | Pick a brand, compose patterns | Product teams |
+
+A decision always lives in the lowest layer that can express it. If a product needs a different
+blue, that is a token change for its brand — not a component fork.

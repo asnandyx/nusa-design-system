@@ -1,0 +1,67 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { BrandPalette, ColorPalettes, SemanticColors } from '../../blocks';
+
+<Meta title="Foundations/Color" />
+
+# Color
+
+Colour in Nusa is **semantic**: components ask for a role ("text on a strong brand fill"), not
+for a hue. Roles are mapped to the palette per theme and per brand, which is how one component
+library can serve several products in light and dark.
+
+Click any token name on this page to copy its CSS variable.
+
+## Using colour
+
+```css
+.card {
+  background: var(--nusa-color-surface-raised);
+  border: 1px solid var(--nusa-color-border-default);
+  color: var(--nusa-color-text-primary);
+}
+```
+
+- **Do** use semantic tokens (`color.text.*`, `color.surface.*`, `color.fill.*`, `color.border.*`).
+- **Do not** use primitives (`color.indigo.600`) in product code — they do not adapt to theme or brand.
+- **Do** pair every `fill.<role>.strong` with its matching `text.on-<role>`; the pairing is contrast-tested.
+
+## Surfaces
+
+Backgrounds of pages and containers, from furthest to nearest.
+
+<SemanticColors group="color.surface" />
+
+## Text
+
+<SemanticColors group="color.text" />
+
+## Borders
+
+<SemanticColors group="color.border" />
+
+## Fills
+
+Backgrounds of interactive and status elements. Each role has a `soft` and a `strong` emphasis,
+with hover and active states.
+
+<SemanticColors group="color.fill" />
+
+## Accents
+
+Decorative colours for avatars, tags and categories. They carry no meaning — never use them for status.
+
+<SemanticColors group="color.accent" />
+
+## Brand palette
+
+The palette of the active brand. Switch brands in the toolbar to see it change.
+
+<BrandPalette />
+
+## Primitive palette
+
+Every hue is generated on the same perceptual lightness ramp (OKLCH), so a given step has the
+same visual weight in every hue. Steps 50–200 are backgrounds, 300–500 are borders and accents,
+600 and up are safe for white text.
+
+<ColorPalettes />

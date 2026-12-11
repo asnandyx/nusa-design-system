@@ -1,0 +1,36 @@
+.nusa-link {
+  border-radius: var(--nusa-radius-xs);
+  color: var(--nusa-color-text-link);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  transition: color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard);
+}
+
+.nusa-link--neutral {
+  color: inherit;
+}
+
+.nusa-link--underline-hover {
+  text-decoration-line: none;
+}
+
+@media (hover: hover) {
+  .nusa-link:hover {
+    color: var(--nusa-color-text-link-hover);
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+  }
+}
+
+.nusa-link:focus-visible {
+  outline: var(--nusa-border-width-thick) solid var(--nusa-color-border-focus);
+  outline-offset: 2px;
+}
+
+.nusa-link__icon {
+  margin-inline-start: 0.2em;
+  vertical-align: -0.15em;
+}

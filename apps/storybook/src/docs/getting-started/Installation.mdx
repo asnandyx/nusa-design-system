@@ -1,0 +1,98 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Installation" />
+
+# Installation
+
+Nusa ships as two packages. Tokens work anywhere; the React components build on top of them.
+
+| Package | Use it for |
+| --- | --- |
+| `@nusa/tokens` | CSS custom properties, TypeScript constants and native outputs (Swift, Kotlin, XML, React Native) |
+| `@nusa/react` | React 18 and 19 components |
+
+## 1. Install
+
+```bash
+pnpm add @nusa/tokens @nusa/react
+```
+
+## 2. Load the styles once
+
+Import both stylesheets at the root of your app. The tokens file defines every custom property;
+the components file contains the component styles.
+
+```tsx
+// main.tsx
+import '@nusa/tokens/css';
+import '@nusa/react/styles.css';
+```
+
+Nusa does not bundle font files, so each product can load them the way it prefers. The default
+brand uses **Inter** for text and **Plus Jakarta Sans** for headings, with a system-font fallback:
+
+```bash
+pnpm add @fontsource-variable/inter @fontsource-variable/plus-jakarta-sans
+```
+
+```tsx
+import '@fontsource-variable/inter';
+import '@fontsource-variable/plus-jakarta-sans';
+```
+
+## 3. Pick a brand and theme
+
+Set the attributes on `<html>` so the whole page — including the body background and anything
+rendered in a portal — follows them.
+
+```html
+<html data-brand="nusa" data-theme="auto" data-density="default">
+```
+
+Or do it from code:
+
+```tsx
+import { applyTheme } from '@nusa/react';
+
+applyTheme(document.documentElement, { brand: 'lagoon', colorMode: 'dark' });
+```
+
+## 4. Use components
+
+```tsx
+import { Button, Stack, TextField } from '@nusa/react';
+
+export function InviteForm() {
+  return (
+    <Stack as="form" gap="4">
+      <TextField label="Work email" type="email" required />
+      <Button type="submit" variant="primary">Send invitation</Button>
+    </Stack>
+  );
+}
+```
+
+## Not using React?
+
+The stylesheet is plain CSS with stable class names, so server-rendered templates and other
+frameworks can use the same visuals:
+
+```html
+<button class="nusa-button nusa-button--primary nusa-button--md" type="button">
+  <span class="nusa-button__content"><span class="nusa-button__label">Save changes</span></span>
+</button>
+```
+
+Interactive behaviour (tabs, modal, tooltip) lives in the React package. For native apps, start
+from the [cross-platform tokens](./?path=/docs/getting-started-cross-platform-tokens--docs).
+
+## Working on the system itself
+
+```bash
+pnpm install
+pnpm dev          # build tokens, then start Storybook on http://localhost:6006
+pnpm test         # contrast tests for tokens + unit tests for components
+pnpm lint         # ESLint and Stylelint
+pnpm typecheck
+pnpm build        # tokens → library → static Storybook
+```

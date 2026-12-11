@@ -1,0 +1,73 @@
+{
+  "space": {
+    "$type": "dimension",
+    "$description": "4px spacing grid. Use for padding, margin and gap.",
+    "0": { "$value": "0px" },
+    "0-5": { "$value": "2px" },
+    "1": { "$value": "4px" },
+    "1-5": { "$value": "6px" },
+    "2": { "$value": "8px" },
+    "3": { "$value": "12px" },
+    "4": { "$value": "16px" },
+    "5": { "$value": "20px" },
+    "6": { "$value": "24px" },
+    "8": { "$value": "32px" },
+    "10": { "$value": "40px" },
+    "12": { "$value": "48px" },
+    "16": { "$value": "64px" },
+    "20": { "$value": "80px" }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "$description": "Height of interactive controls (buttons, inputs, selects). Changes with density.",
+      "sm": { "$value": "32px" },
+      "md": { "$value": "40px" },
+      "lg": { "$value": "48px" }
+    },
+    "icon": {
+      "sm": { "$value": "16px" },
+      "md": { "$value": "20px" },
+      "lg": { "$value": "24px" }
+    },
+    "touch-target": {
+      "$value": "44px",
+      "$description": "Minimum hit area on touch devices (WCAG 2.5.5 / Apple HIG)."
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "none": { "$value": "0px" },
+    "xs": { "$value": "2px" },
+    "sm": { "$value": "4px" },
+    "md": { "$value": "6px" },
+    "lg": { "$value": "8px" },
+    "xl": { "$value": "12px" },
+    "2xl": { "$value": "16px" },
+    "full": { "$value": "9999px" },
+    "control": {
+      "$value": "{radius.lg}",
+      "$description": "Corner radius of interactive controls. Brands may override."
+    },
+    "container": {
+      "$value": "{radius.xl}",
+      "$description": "Corner radius of cards, modals and other containers. Brands may override."
+    }
+  },
+  "border": {
+    "width": {
+      "$type": "dimension",
+      "thin": { "$value": "1px" },
+      "thick": { "$value": "2px" }
+    }
+  },
+  "breakpoint": {
+    "$type": "dimension",
+    "$description": "Min-width breakpoints, mobile first.",
+    "sm": { "$value": "480px", "$description": "Large phones" },
+    "md": { "$value": "768px", "$description": "Tablets" },
+    "lg": { "$value": "1024px", "$description": "Laptops" },
+    "xl": { "$value": "1280px", "$description": "Desktops" },
+    "2xl": { "$value": "1536px", "$description": "Wide screens" }
+  }
+}

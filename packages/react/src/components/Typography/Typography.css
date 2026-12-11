@@ -1,0 +1,126 @@
+/* Text ------------------------------------------------------------------- */
+
+.nusa-text {
+  margin: 0;
+  font: var(--nusa-text-body-md);
+}
+
+.nusa-text--lg {
+  font: var(--nusa-text-body-lg);
+}
+.nusa-text--sm {
+  font: var(--nusa-text-body-sm);
+}
+.nusa-text--mono {
+  font: var(--nusa-text-code);
+}
+
+/* Weight overrides come after the shorthand above on purpose. */
+.nusa-text--regular {
+  font-weight: var(--nusa-font-weight-regular);
+}
+.nusa-text--medium {
+  font-weight: var(--nusa-font-weight-medium);
+}
+.nusa-text--semibold {
+  font-weight: var(--nusa-font-weight-semibold);
+}
+.nusa-text--bold {
+  font-weight: var(--nusa-font-weight-bold);
+}
+
+.nusa-text--truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.nusa-text--clamp {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: var(--nusa-text-lines, 2);
+  line-clamp: var(--nusa-text-lines, 2);
+}
+
+/* Heading ---------------------------------------------------------------- */
+
+.nusa-heading {
+  margin: 0;
+  font: var(--nusa-text-heading-lg);
+  letter-spacing: var(--nusa-text-heading-lg-letter-spacing);
+  text-wrap: balance;
+}
+
+.nusa-heading--display {
+  font: var(--nusa-text-display);
+  letter-spacing: var(--nusa-text-display-letter-spacing);
+}
+.nusa-heading--xl {
+  font: var(--nusa-text-heading-xl);
+  letter-spacing: var(--nusa-text-heading-xl-letter-spacing);
+}
+.nusa-heading--md {
+  font: var(--nusa-text-heading-md);
+  letter-spacing: var(--nusa-text-heading-md-letter-spacing);
+}
+.nusa-heading--sm {
+  font: var(--nusa-text-heading-sm);
+  letter-spacing: normal;
+}
+.nusa-heading--xs {
+  font: var(--nusa-text-heading-xs);
+  letter-spacing: normal;
+}
+
+/* Cross-device: the two largest sizes step down one level on phones. */
+@media (max-width: 479.98px) {
+  .nusa-heading--display {
+    font: var(--nusa-text-heading-xl);
+    letter-spacing: var(--nusa-text-heading-xl-letter-spacing);
+  }
+  .nusa-heading--xl {
+    font: var(--nusa-text-heading-lg);
+    letter-spacing: var(--nusa-text-heading-lg-letter-spacing);
+  }
+}
+
+/* Shared tone + alignment ------------------------------------------------ */
+
+.nusa-tone--primary {
+  color: var(--nusa-color-text-primary);
+}
+.nusa-tone--secondary {
+  color: var(--nusa-color-text-secondary);
+}
+.nusa-tone--tertiary {
+  color: var(--nusa-color-text-tertiary);
+}
+.nusa-tone--brand {
+  color: var(--nusa-color-text-brand);
+}
+.nusa-tone--success {
+  color: var(--nusa-color-text-success);
+}
+.nusa-tone--warning {
+  color: var(--nusa-color-text-warning);
+}
+.nusa-tone--danger {
+  color: var(--nusa-color-text-danger);
+}
+.nusa-tone--info {
+  color: var(--nusa-color-text-info);
+}
+.nusa-tone--inherit {
+  color: inherit;
+}
+
+.nusa-align--start {
+  text-align: start;
+}
+.nusa-align--center {
+  text-align: center;
+}
+.nusa-align--end {
+  text-align: end;
+}

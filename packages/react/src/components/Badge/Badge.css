@@ -1,0 +1,62 @@
+.nusa-badge {
+  --nusa-badge-soft: var(--nusa-color-fill-neutral-soft);
+  --nusa-badge-soft-fg: var(--nusa-color-text-secondary);
+  --nusa-badge-strong: var(--nusa-color-fill-neutral-strong);
+  --nusa-badge-strong-fg: var(--nusa-color-text-on-neutral);
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--nusa-space-1);
+  min-width: 1.25rem;
+  min-height: 1.25rem;
+  padding: 0 var(--nusa-space-2);
+  border-radius: var(--nusa-radius-full);
+  background: var(--nusa-badge-soft);
+  color: var(--nusa-badge-soft-fg);
+  font: var(--nusa-text-label-sm);
+  white-space: nowrap;
+  vertical-align: middle;
+  justify-content: center;
+}
+
+.nusa-badge--strong {
+  background: var(--nusa-badge-strong);
+  color: var(--nusa-badge-strong-fg);
+}
+
+.nusa-badge .nusa-icon {
+  width: 0.75rem;
+  height: 0.75rem;
+  margin-inline-start: calc(-1 * var(--nusa-space-0-5));
+}
+
+.nusa-badge--brand {
+  --nusa-badge-soft: var(--nusa-color-fill-brand-soft);
+  --nusa-badge-soft-fg: var(--nusa-color-text-brand);
+  --nusa-badge-strong: var(--nusa-color-fill-brand-strong);
+  --nusa-badge-strong-fg: var(--nusa-color-text-on-brand);
+}
+.nusa-badge--success {
+  --nusa-badge-soft: var(--nusa-color-fill-success-soft);
+  --nusa-badge-soft-fg: var(--nusa-color-text-success);
+  --nusa-badge-strong: var(--nusa-color-fill-success-strong);
+  --nusa-badge-strong-fg: var(--nusa-color-text-on-success);
+}
+.nusa-badge--warning {
+  --nusa-badge-soft: var(--nusa-color-fill-warning-soft);
+  --nusa-badge-soft-fg: var(--nusa-color-text-warning);
+  --nusa-badge-strong: var(--nusa-color-fill-warning-strong);
+  --nusa-badge-strong-fg: var(--nusa-color-text-on-warning);
+}
+.nusa-badge--danger {
+  --nusa-badge-soft: var(--nusa-color-fill-danger-soft);
+  --nusa-badge-soft-fg: var(--nusa-color-text-danger);
+  --nusa-badge-strong: var(--nusa-color-fill-danger-strong);
+  --nusa-badge-strong-fg: var(--nusa-color-text-on-danger);
+}
+.nusa-badge--info {
+  --nusa-badge-soft: var(--nusa-color-fill-info-soft);
+  --nusa-badge-soft-fg: var(--nusa-color-text-info);
+  --nusa-badge-strong: var(--nusa-color-fill-info-strong);
+  --nusa-badge-strong-fg: var(--nusa-color-text-on-info);
+}

@@ -1,0 +1,66 @@
+import { Meta, Canvas } from '@storybook/addon-docs/blocks';
+import * as StackStories from '../../../../../packages/react/src/components/Layout/Stack.stories';
+import * as GridStories from '../../../../../packages/react/src/components/Layout/Grid.stories';
+import { TokenTable } from '../../blocks';
+
+<Meta title="Getting started/Responsive design" />
+
+# Responsive design
+
+Every component is built mobile-first and works from a 320px phone to a wide desktop monitor.
+Use the **viewport** tool in the toolbar of any story to check.
+
+## Breakpoints
+
+Breakpoints are min-widths. Styles apply from that width *up*.
+
+<TokenTable prefix="breakpoint" />
+
+CSS custom properties cannot be used inside media queries, so in CSS write the pixel value, and
+in JavaScript import `breakpoints` from `@nusa/tokens`.
+
+## Responsive props
+
+`Stack` and `Grid` accept either one value or a value per breakpoint. The stylesheet picks the
+right one with media queries — there is no JavaScript at runtime, so server-rendered pages never
+flash the wrong layout.
+
+```tsx
+<Stack direction={{ base: 'column', md: 'row' }} gap={{ base: '2', md: '6' }}>
+  …
+</Stack>
+
+<Grid columns={{ base: 1, md: 2, xl: 4 }} gap="4">
+  …
+</Grid>
+```
+
+<Canvas of={StackStories.Responsive} />
+
+## Prefer intrinsic layouts
+
+A component rarely knows how wide its container is: the same card list lives in a full page, a
+sidebar and a modal. `Grid` with `minItemWidth` adapts to the *container* without breakpoints.
+
+<Canvas of={GridStories.AutoFit} />
+
+## What components already do for you
+
+| Concern | Behaviour |
+| --- | --- |
+| **Touch targets** | On coarse pointers, buttons, checkboxes, radios and switches extend their hit area to 44×44px without changing how they look. Tabs grow to 44px tall. |
+| **Hover** | Hover styles apply only where the device can hover, so nothing stays "stuck" after a tap. |
+| **Input zoom** | Text inputs never render below 16px on touch devices, which stops iOS from zooming the page on focus. |
+| **Pickers** | `Select` uses the native control, so each platform opens its own optimised picker. |
+| **Modals** | Below 480px a `Modal` docks to the bottom edge as a sheet, stacks its actions full-width and respects the safe area. |
+| **Headings** | `display` and `xl` headings step down one size on phones. |
+| **Tabs** | A tab row that does not fit scrolls sideways instead of wrapping. |
+| **Text scaling** | Spacing, control heights and type are in `rem`: they follow the user's font-size setting. |
+| **Reduced motion** | Transitions switch off and essential motion slows down under `prefers-reduced-motion`. |
+| **Right-to-left** | Layout uses logical properties (`inline-start`, `inline-end`), so `dir="rtl"` works. |
+
+## Density is not screen size
+
+Density is a product decision, not a device one: a data-heavy admin tool may want `compact` on a
+large monitor, and a consumer checkout may want `default` everywhere. Set `data-density` per
+product or per region of the page.

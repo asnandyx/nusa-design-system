@@ -1,0 +1,152 @@
+.nusa-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--nusa-space-1-5);
+  min-width: 0;
+}
+
+.nusa-field__label {
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-label-md);
+}
+
+.nusa-field__required {
+  margin-inline-start: var(--nusa-space-0-5);
+  color: var(--nusa-color-text-danger);
+}
+
+.nusa-field__message {
+  display: flex;
+  gap: var(--nusa-space-1);
+  margin: 0;
+  color: var(--nusa-color-text-secondary);
+  font: var(--nusa-text-body-sm);
+}
+
+.nusa-field__message--error {
+  color: var(--nusa-color-text-danger);
+}
+
+/* The input box — shared by TextField and Select ------------------------- */
+
+.nusa-input {
+  --nusa-input-height: var(--nusa-size-control-md);
+  /* Pill-shaped brands need a little more inline room than square ones. */
+  --nusa-input-padding: clamp(
+    var(--nusa-space-3),
+    calc(var(--nusa-radius-control) * 0.6),
+    var(--nusa-space-4)
+  );
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--nusa-space-2);
+  min-height: var(--nusa-input-height);
+  padding-inline: var(--nusa-input-padding);
+  border: var(--nusa-border-width-thin) solid var(--nusa-color-border-strong);
+  border-radius: var(--nusa-radius-control);
+  background: var(--nusa-color-fill-input);
+  color: var(--nusa-color-text-tertiary);
+  transition:
+    border-color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard),
+    box-shadow var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard),
+    background-color var(--nusa-motion-duration-fast) var(--nusa-motion-easing-standard);
+}
+
+.nusa-input--sm {
+  --nusa-input-height: var(--nusa-size-control-sm);
+}
+.nusa-input--lg {
+  --nusa-input-height: var(--nusa-size-control-lg);
+}
+
+.nusa-input__control {
+  flex: 1;
+  align-self: stretch;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: inherit;
+  outline: 0;
+  background: transparent;
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-body-md);
+  appearance: none;
+}
+
+.nusa-input--lg .nusa-input__control {
+  font: var(--nusa-text-body-lg);
+}
+
+.nusa-input__control::placeholder {
+  color: var(--nusa-color-text-tertiary);
+  opacity: 1;
+}
+
+/* iOS zooms the page when a focused input is smaller than 16px — never let that happen. */
+@media (pointer: coarse) {
+  .nusa-input__control {
+    font-size: max(1rem, 16px);
+  }
+}
+
+@media (hover: hover) {
+  .nusa-input:hover:not(.nusa-input--disabled) {
+    background: var(--nusa-color-fill-input-hover);
+  }
+}
+
+.nusa-input:focus-within {
+  border-color: var(--nusa-color-border-focus);
+  box-shadow: 0 0 0 var(--nusa-border-width-thin) var(--nusa-color-border-focus);
+  background: var(--nusa-color-fill-input);
+}
+
+.nusa-input--invalid {
+  border-color: var(--nusa-color-border-danger);
+}
+
+.nusa-input--invalid:focus-within {
+  border-color: var(--nusa-color-border-danger);
+  box-shadow: 0 0 0 var(--nusa-border-width-thin) var(--nusa-color-border-danger);
+}
+
+.nusa-input--disabled {
+  border-color: var(--nusa-color-border-subtle);
+  background: var(--nusa-color-fill-disabled);
+  color: var(--nusa-color-text-disabled);
+  cursor: not-allowed;
+}
+
+.nusa-input--disabled .nusa-input__control {
+  color: var(--nusa-color-text-disabled);
+  cursor: not-allowed;
+}
+
+/* Select ----------------------------------------------------------------- */
+
+.nusa-input--select {
+  padding-inline: 0;
+}
+
+.nusa-input--select .nusa-input__control {
+  width: 100%;
+  min-height: calc(var(--nusa-input-height) - 2 * var(--nusa-border-width-thin));
+  padding-inline: var(--nusa-input-padding) calc(var(--nusa-input-padding) + var(--nusa-space-6));
+  cursor: pointer;
+  text-overflow: ellipsis;
+}
+
+.nusa-input__chevron {
+  position: absolute;
+  inset-inline-end: var(--nusa-input-padding);
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nusa-input {
+    transition: none;
+  }
+}

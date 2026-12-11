@@ -1,0 +1,44 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Elevations, TokenTable } from '../../blocks';
+
+<Meta title="Foundations/Shape and elevation" />
+
+# Shape and elevation
+
+## Radius
+
+Components do not pick a radius from the scale; they use two semantic tokens that each brand
+sets — which is how one product gets crisp corners and another gets pills. Switch brands in the
+toolbar and watch the last two rows.
+
+<TokenTable prefix="radius" preview="radius" />
+
+| Use | Token |
+| --- | --- |
+| Buttons, inputs, selects, tabs | `radius.control` |
+| Cards, modals, alerts | `radius.container` |
+| Badges, avatars, switches | `radius.full` |
+| Small internal details (checkbox, tooltip) | `radius.sm` |
+
+## Border width
+
+<TokenTable prefix="border.width" />
+
+## Elevation
+
+Three levels, each with a clear job. Shadows are tuned per theme: in dark mode they are stronger,
+and surfaces also get lighter as they rise.
+
+<Elevations />
+
+| Level | Pair with surface | Use for |
+| --- | --- | --- |
+| `elevation.raised` | `color.surface.raised` | Cards |
+| `elevation.floating` | `color.surface.overlay` | Dropdowns, tooltips, toasts |
+| `elevation.overlay` | `color.surface.overlay` | Modals and drawers |
+
+## Stacking order
+
+Never invent a `z-index`. Pick the layer the element belongs to.
+
+<TokenTable prefix="z" />

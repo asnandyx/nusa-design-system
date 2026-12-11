@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Accessibility" />
+
+# Accessibility
+
+Nusa targets **WCAG 2.2 level AA**. The system takes on as much as it can, so product teams can
+focus on content and flows.
+
+## What the system guarantees
+
+| Area | Guarantee | How it is enforced |
+| --- | --- | --- |
+| **Colour contrast** | Text pairings meet 4.5:1; control outlines and focus rings meet 3:1 | Unit tests check every pairing for every brand and theme on each build |
+| **Keyboard** | Everything is reachable and operable with the keyboard, with a visible focus ring | Native elements first; arrow-key patterns follow the ARIA Authoring Practices |
+| **Screen readers** | Controls expose a name, role, state and description | Labels are required props; hints and errors are linked with `aria-describedby` |
+| **Touch** | Targets are at least 44×44px on touch devices | Built into the component styles |
+| **Motion** | Honours `prefers-reduced-motion` | Built into the component styles |
+| **Zoom and text size** | Layout holds at 200% zoom and with larger default font sizes | `rem` units, wrapping layouts |
+
+The **Accessibility** panel next to each story runs axe-core against it.
+
+## What remains your job
+
+- **Write real labels.** `TextField`, `Select`, `IconButton` and `ProgressBar` will not compile
+  without one. Make them specific: "Search invoices", not "Search".
+- **Keep the heading outline.** `Heading` separates `level` (meaning) from `size` (looks) so you
+  never have to pick the wrong tag to get the right size.
+- **Do not rely on colour alone.** Pair status colours with an icon or text, as `Alert` and
+  `Badge` examples do.
+- **Do not hide essentials in tooltips.** They do not appear on touch screens.
+- **Announce what changes.** Wrap asynchronous results in a live region, or use `Alert`, which
+  picks the right politeness level from its tone.
+- **Test the flow, not just the parts.** Accessible components do not guarantee an accessible
+  journey. Walk through it with a keyboard and a screen reader.
+
+## Native first
+
+Wherever the platform has an element for the job, Nusa uses it: `<button>`, `<a>`, `<input>`,
+`<select>`, `<dialog>`, `<fieldset>`. Native elements bring keyboard support, form participation
+and assistive-technology support that works the same on every device — and they keep working
+when JavaScript is slow to load.

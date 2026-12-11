@@ -1,0 +1,395 @@
+{
+  "$description": "Dark theme — semantic colours and elevation. Components only ever use these, never the primitive palette.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "base": {
+        "$value": "{color.neutral.950}",
+        "$description": "Default page background."
+      },
+      "sunken": {
+        "$value": "{color.neutral.1000}",
+        "$description": "Wells and app chrome that sit behind the page."
+      },
+      "raised": {
+        "$value": "{color.neutral.900}",
+        "$description": "Cards and other raised containers."
+      },
+      "overlay": {
+        "$value": "{color.neutral.850}",
+        "$description": "Modals, popovers and menus."
+      },
+      "inverse": {
+        "$value": "{color.neutral.100}",
+        "$description": "Tooltips and other high-contrast surfaces."
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{color.neutral.50}",
+        "$description": "Default text."
+      },
+      "secondary": {
+        "$value": "{color.neutral.300}",
+        "$description": "Supporting text, descriptions."
+      },
+      "tertiary": {
+        "$value": "{color.neutral.400}",
+        "$description": "Placeholders, hints, metadata."
+      },
+      "disabled": {
+        "$value": "{color.neutral.600}",
+        "$description": "Disabled text. Exempt from contrast requirements."
+      },
+      "inverse": {
+        "$value": "{color.neutral.950}",
+        "$description": "Text on `surface.inverse`."
+      },
+      "brand": {
+        "$value": "{color.brand.300}",
+        "$description": "Brand-coloured text on neutral or soft brand backgrounds."
+      },
+      "link": {
+        "$value": "{color.brand.300}"
+      },
+      "link-hover": {
+        "$value": "{color.brand.200}"
+      },
+      "success": {
+        "$value": "{color.green.300}"
+      },
+      "warning": {
+        "$value": "{color.amber.300}"
+      },
+      "danger": {
+        "$value": "{color.red.300}"
+      },
+      "info": {
+        "$value": "{color.blue.300}"
+      },
+      "on-brand": {
+        "$value": "{color.neutral.1000}",
+        "$description": "Text on `fill.brand.strong`."
+      },
+      "on-neutral": {
+        "$value": "{color.neutral.1000}",
+        "$description": "Text on `fill.neutral.strong`."
+      },
+      "on-success": {
+        "$value": "{color.neutral.1000}"
+      },
+      "on-warning": {
+        "$value": "{color.neutral.1000}",
+        "$description": "Text on `fill.warning.strong`. Dark in both themes."
+      },
+      "on-danger": {
+        "$value": "{color.neutral.1000}"
+      },
+      "on-info": {
+        "$value": "{color.neutral.1000}"
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{color.neutral.800}",
+        "$description": "Dividers and decorative separators."
+      },
+      "default": {
+        "$value": "{color.neutral.700}",
+        "$description": "Container outlines."
+      },
+      "strong": {
+        "$value": "{color.neutral.500}",
+        "$description": "Form control outlines. Meets 3:1 against surfaces."
+      },
+      "focus": {
+        "$value": "{color.brand.400}",
+        "$description": "Keyboard focus ring."
+      },
+      "brand": {
+        "$value": "{color.brand.400}"
+      },
+      "success": {
+        "$value": "{color.green.400}"
+      },
+      "warning": {
+        "$value": "{color.amber.400}"
+      },
+      "danger": {
+        "$value": "{color.red.400}"
+      },
+      "info": {
+        "$value": "{color.blue.400}"
+      }
+    },
+    "fill": {
+      "neutral": {
+        "soft": {
+          "$value": "{color.neutral.800}"
+        },
+        "soft-hover": {
+          "$value": "{color.neutral.700}"
+        },
+        "soft-active": {
+          "$value": "{color.neutral.600}"
+        },
+        "strong": {
+          "$value": "{color.neutral.100}"
+        },
+        "strong-hover": {
+          "$value": "{color.neutral.200}"
+        },
+        "strong-active": {
+          "$value": "{color.neutral.300}"
+        }
+      },
+      "brand": {
+        "soft": {
+          "$value": "{color.brand.950}"
+        },
+        "soft-hover": {
+          "$value": "{color.brand.900}"
+        },
+        "soft-active": {
+          "$value": "{color.brand.800}"
+        },
+        "strong": {
+          "$value": "{color.brand.400}"
+        },
+        "strong-hover": {
+          "$value": "{color.brand.300}"
+        },
+        "strong-active": {
+          "$value": "{color.brand.200}"
+        }
+      },
+      "success": {
+        "soft": {
+          "$value": "{color.green.950}"
+        },
+        "soft-hover": {
+          "$value": "{color.green.900}"
+        },
+        "soft-active": {
+          "$value": "{color.green.800}"
+        },
+        "strong": {
+          "$value": "{color.green.400}"
+        },
+        "strong-hover": {
+          "$value": "{color.green.300}"
+        },
+        "strong-active": {
+          "$value": "{color.green.200}"
+        }
+      },
+      "warning": {
+        "soft": {
+          "$value": "{color.amber.950}"
+        },
+        "soft-hover": {
+          "$value": "{color.amber.900}"
+        },
+        "soft-active": {
+          "$value": "{color.amber.800}"
+        },
+        "strong": {
+          "$value": "{color.amber.300}"
+        },
+        "strong-hover": {
+          "$value": "{color.amber.200}"
+        },
+        "strong-active": {
+          "$value": "{color.amber.100}"
+        }
+      },
+      "danger": {
+        "soft": {
+          "$value": "{color.red.950}"
+        },
+        "soft-hover": {
+          "$value": "{color.red.900}"
+        },
+        "soft-active": {
+          "$value": "{color.red.800}"
+        },
+        "strong": {
+          "$value": "{color.red.400}"
+        },
+        "strong-hover": {
+          "$value": "{color.red.300}"
+        },
+        "strong-active": {
+          "$value": "{color.red.200}"
+        }
+      },
+      "info": {
+        "soft": {
+          "$value": "{color.blue.950}"
+        },
+        "soft-hover": {
+          "$value": "{color.blue.900}"
+        },
+        "soft-active": {
+          "$value": "{color.blue.800}"
+        },
+        "strong": {
+          "$value": "{color.blue.400}"
+        },
+        "strong-hover": {
+          "$value": "{color.blue.300}"
+        },
+        "strong-active": {
+          "$value": "{color.blue.200}"
+        }
+      },
+      "ghost-hover": {
+        "$value": "{color.neutral.800}",
+        "$description": "Hover fill of controls that have no resting background."
+      },
+      "ghost-active": {
+        "$value": "{color.neutral.700}"
+      },
+      "input": {
+        "$value": "{color.neutral.950}",
+        "$description": "Resting background of text inputs and selects."
+      },
+      "input-hover": {
+        "$value": "{color.neutral.900}"
+      },
+      "disabled": {
+        "$value": "{color.neutral.900}",
+        "$description": "Background of any disabled control."
+      },
+      "selected": {
+        "$value": "{color.brand.950}",
+        "$description": "Selected rows, tabs and menu items."
+      },
+      "selected-hover": {
+        "$value": "{color.brand.900}"
+      }
+    },
+    "accent": {
+      "blue": {
+        "soft": {
+          "$value": "{color.blue.900}"
+        },
+        "text": {
+          "$value": "{color.blue.200}"
+        }
+      },
+      "violet": {
+        "soft": {
+          "$value": "{color.violet.900}"
+        },
+        "text": {
+          "$value": "{color.violet.200}"
+        }
+      },
+      "pink": {
+        "soft": {
+          "$value": "{color.pink.900}"
+        },
+        "text": {
+          "$value": "{color.pink.200}"
+        }
+      },
+      "orange": {
+        "soft": {
+          "$value": "{color.orange.900}"
+        },
+        "text": {
+          "$value": "{color.orange.200}"
+        }
+      },
+      "green": {
+        "soft": {
+          "$value": "{color.green.900}"
+        },
+        "text": {
+          "$value": "{color.green.200}"
+        }
+      },
+      "teal": {
+        "soft": {
+          "$value": "{color.teal.900}"
+        },
+        "text": {
+          "$value": "{color.teal.200}"
+        }
+      }
+    },
+    "scrim": {
+      "$value": "#000000a6",
+      "$description": "Backdrop behind modals."
+    },
+    "skeleton": {
+      "base": {
+        "$value": "{color.neutral.800}"
+      },
+      "highlight": {
+        "$value": "{color.neutral.700}"
+      }
+    }
+  },
+  "elevation": {
+    "$type": "shadow",
+    "raised": {
+      "$value": [
+        {
+          "color": "#00000066",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0px"
+        },
+        {
+          "color": "#0000004d",
+          "offsetX": "0px",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0px"
+        }
+      ],
+      "$description": "Cards."
+    },
+    "floating": {
+      "$value": [
+        {
+          "color": "#00000080",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "12px",
+          "spread": "-2px"
+        },
+        {
+          "color": "#00000066",
+          "offsetX": "0px",
+          "offsetY": "2px",
+          "blur": "4px",
+          "spread": "-2px"
+        }
+      ],
+      "$description": "Dropdowns, tooltips, toasts."
+    },
+    "overlay": {
+      "$value": [
+        {
+          "color": "#000000b3",
+          "offsetX": "0px",
+          "offsetY": "16px",
+          "blur": "40px",
+          "spread": "-8px"
+        },
+        {
+          "color": "#00000080",
+          "offsetX": "0px",
+          "offsetY": "4px",
+          "blur": "12px",
+          "spread": "-4px"
+        }
+      ],
+      "$description": "Modals and drawers."
+    }
+  }
+}

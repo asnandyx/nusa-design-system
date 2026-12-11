@@ -1,0 +1,89 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    name: Lint, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build:tokens
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build:react
+      - run: pnpm build:storybook
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storybook-static
+          path: apps/storybook/storybook-static
+      - if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: apps/storybook/storybook-static
+
+  android-tokens:
+    name: Android tokens (Compose + aapt2)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+      # Builds the tokens, compiles the Compose objects, then compiles each brand's XML
+      # resources with the runner's Android SDK.
+      - run: pnpm --filter @nusa/tokens check:android
+
+  ios-tokens:
+    name: iOS tokens (Xcode)
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      # Type-checks the SwiftUI token files against the real iOS SDK in Swift 6 mode.
+      - run: pnpm --filter @nusa/tokens check:ios
+
+  # Publishes Storybook to GitHub Pages from main. Off until the repository opts in:
+  # Settings → Pages → Source: GitHub Actions, then add the repository variable
+  # STORYBOOK_PAGES = true (Settings → Secrets and variables → Actions → Variables).
+  deploy-storybook:
+    name: Deploy Storybook
+    needs: verify
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.STORYBOOK_PAGES == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - id: deploy
+        uses: actions/deploy-pages@v4

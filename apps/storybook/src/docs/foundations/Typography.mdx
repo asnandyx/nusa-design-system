@@ -1,0 +1,41 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { FontFamilies, TokenTable, TypeScale } from '../../blocks';
+
+<Meta title="Foundations/Typography" />
+
+# Typography
+
+A compact scale tuned for interfaces: 14px body text for density, generous line-heights for
+legibility, and a distinct heading face for character.
+
+## Families
+
+Brands may replace the heading or body family; the scale stays the same.
+
+<FontFamilies />
+
+## Text styles
+
+Each style is a single token that sets family, weight, size and line-height together. Use the
+`Text` and `Heading` components, or the token directly:
+
+```css
+.title {
+  font: var(--nusa-text-heading-lg);
+  letter-spacing: var(--nusa-text-heading-lg-letter-spacing);
+}
+```
+
+<TypeScale />
+
+## Weights
+
+<TokenTable prefix="font.weight" />
+
+## Guidelines
+
+- Use **one** `xl` or `display` heading per page; on phones they step down a size automatically.
+- Keep line length between 45 and 75 characters for body text (`max-width: 65ch` is a good default).
+- Do not set text below 12px. On touch devices form inputs are never below 16px.
+- Sizes are in `rem`, so they scale with the reader's browser font-size setting. Never set
+  `font-size` in `px` on `html`.

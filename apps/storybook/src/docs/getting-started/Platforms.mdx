@@ -1,0 +1,157 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Getting started/Cross-platform tokens" />
+
+# Cross-platform tokens
+
+Design decisions are authored once, as JSON in the
+[W3C Design Tokens format](https://www.designtokens.org/), and compiled by
+[Style Dictionary](https://styledictionary.com/) for every platform. Web, iOS and Android never
+copy hex codes from each other again.
+
+```
+packages/tokens/tokens/
+├── base/        primitives: palette, spacing, radius, typography, motion
+├── brand/       one file per product brand
+├── theme/       light.json, dark.json — semantic colours and elevation
+└── density/     compact.json
+```
+
+## What gets generated
+
+| Platform | Output | Format |
+| --- | --- | --- |
+| Web | `dist/css/tokens.css` | CSS custom properties, switchable at runtime |
+| Web / Node | `dist/js/index.js` + `.d.ts` | Typed token names, breakpoints, brand list |
+| Any | `dist/json/<brand>.<mode>.json` | Fully resolved values |
+| React Native | `dist/react-native/<brand>.<mode>.js` | Unitless numbers, `TextStyle` objects |
+| iOS / macOS | `dist/ios/<Brand><Mode>Tokens.swift` | SwiftUI `Color`, `CGFloat` |
+| Android | `dist/android/compose/<Brand><Mode>Tokens.kt` | Jetpack Compose `Color`, `dp`, `sp` |
+| Android | `dist/android/<brand>/res/` | `values/colors.xml`, `values-night/colors.xml`, `values/dimens.xml` |
+
+Units are translated per platform: `16px` becomes `1rem` on the web (so it follows the user's
+font-size setting), `16.dp` in Compose, `16` points in Swift and the number `16` in React Native.
+
+## Web
+
+```css
+.banner {
+  padding: var(--nusa-space-4);
+  border-radius: var(--nusa-radius-container);
+  background: var(--nusa-color-fill-brand-soft);
+  color: var(--nusa-color-text-brand);
+  font: var(--nusa-text-body-md);
+}
+```
+
+```ts
+import { breakpoints, token } from '@nusa/tokens';
+
+const gap = token('space.4'); // 'var(--nusa-space-4)', type-checked
+const isDesktop = window.matchMedia(`(min-width: ${breakpoints.lg}px)`).matches;
+```
+
+## React Native
+
+```tsx
+import { themes } from '@nusa/tokens/react-native';
+import { useColorScheme, Text, View } from 'react-native';
+
+export function Banner() {
+  const t = themes.nusa[useColorScheme() === 'dark' ? 'dark' : 'light'];
+  return (
+    <View style={{ padding: t.space[4], borderRadius: t.radius.container, backgroundColor: t.color.fill.brand.soft }}>
+      <Text style={[t.text.body.md, { color: t.color.text.brand }]}>Welcome back</Text>
+    </View>
+  );
+}
+```
+
+## iOS (SwiftUI)
+
+```swift
+import SwiftUI
+
+struct Banner: View {
+  @Environment(\.colorScheme) var scheme
+
+  var body: some View {
+    let dark = scheme == .dark
+    Text("Welcome back")
+      .foregroundColor(dark ? NusaDarkTokens.colorTextBrand : NusaLightTokens.colorTextBrand)
+      .padding(NusaLightTokens.space4)
+      .background(dark ? NusaDarkTokens.colorFillBrandSoft : NusaLightTokens.colorFillBrandSoft)
+      .cornerRadius(NusaLightTokens.radiusContainer)
+  }
+}
+```
+
+## Android (Jetpack Compose)
+
+```kotlin
+import com.nusa.tokens.NusaDarkTokens
+import com.nusa.tokens.NusaLightTokens
+
+@Composable
+fun Banner() {
+  val dark = isSystemInDarkTheme()
+  Text(
+    text = "Welcome back",
+    color = if (dark) NusaDarkTokens.colorTextBrand else NusaLightTokens.colorTextBrand,
+    modifier = Modifier
+      .background(
+        if (dark) NusaDarkTokens.colorFillBrandSoft else NusaLightTokens.colorFillBrandSoft,
+        RoundedCornerShape(NusaLightTokens.radiusContainer),
+      )
+      .padding(NusaLightTokens.space4),
+  )
+}
+```
+
+## Android (XML views)
+
+Each brand has its own resource folder. Point a product flavor at it, and Android switches to
+`values-night/` in dark mode by itself:
+
+```kotlin
+// app/build.gradle.kts
+android {
+  flavorDimensions += "brand"
+  productFlavors {
+    create("lagoon") { dimension = "brand" }
+  }
+  sourceSets.getByName("lagoon") {
+    res.srcDir("../node_modules/@nusa/tokens/dist/android/lagoon/res")
+  }
+}
+```
+
+```xml
+<TextView
+  android:textColor="@color/color_text_brand"
+  android:padding="@dimen/space_4" />
+```
+
+## How the native outputs are checked
+
+CI compiles the Compose objects against Compose UI, compiles each brand's XML resources with
+aapt2, and type-checks the Swift files against the iOS SDK in Swift 6 language mode, on every
+pull request. To run the same checks locally:
+
+```bash
+pnpm --filter @nusa/tokens check:android   # JDK 17+, and an Android SDK for aapt2
+pnpm --filter @nusa/tokens check:ios       # Xcode on macOS, or any Swift 6 toolchain
+```
+
+## Adding another platform
+
+Each platform is one small formatter function in `packages/tokens/scripts/build.mjs`. Flutter,
+Tailwind presets or a Figma variables sync are a few dozen lines each: they all receive the same
+resolved token list.
+
+## What is not shared — on purpose
+
+Shadows and easing curves are emitted for the web and React Native only. iOS and Android express
+elevation and motion with their own primitives, and forcing web values onto them produces
+interfaces that feel foreign. Share the *decision* (three elevation levels, three durations),
+implement it natively.

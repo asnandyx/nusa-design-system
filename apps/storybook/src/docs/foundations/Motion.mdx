@@ -1,0 +1,42 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { MotionDemo, TokenTable } from '../../blocks';
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+Motion explains what just happened: where something came from, or that a press was registered.
+It is short, and it never delays the user.
+
+<MotionDemo />
+
+## Duration
+
+<TokenTable prefix="motion.duration" />
+
+## Easing
+
+<TokenTable prefix="motion.easing" />
+
+## Usage
+
+```css
+.panel {
+  transition: transform var(--nusa-motion-duration-moderate) var(--nusa-motion-easing-standard);
+}
+```
+
+- The larger the surface that moves, the longer the duration.
+- Things that enter decelerate (`enter`); things that leave accelerate (`exit`).
+- Animate `transform` and `opacity`; avoid animating layout properties.
+
+## Reduced motion
+
+Every component honours `prefers-reduced-motion`: decorative transitions are removed and
+essential motion, such as a spinner, slows down instead of stopping. Do the same in product code:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .panel { transition: none; }
+}
+```

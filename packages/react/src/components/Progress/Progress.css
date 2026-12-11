@@ -1,0 +1,121 @@
+/* ProgressBar ------------------------------------------------------------ */
+
+.nusa-progress {
+  --nusa-progress-fill: var(--nusa-color-fill-brand-strong);
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--nusa-space-1-5);
+  min-width: 0;
+}
+
+.nusa-progress--success {
+  --nusa-progress-fill: var(--nusa-color-fill-success-strong);
+}
+.nusa-progress--danger {
+  --nusa-progress-fill: var(--nusa-color-fill-danger-strong);
+}
+
+.nusa-progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--nusa-space-3);
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-label-md);
+}
+
+.nusa-progress__value {
+  color: var(--nusa-color-text-secondary);
+  font-variant-numeric: tabular-nums;
+}
+
+.nusa-progress__track {
+  position: relative;
+  height: 0.5rem;
+  overflow: hidden;
+  border-radius: var(--nusa-radius-full);
+  background: var(--nusa-color-fill-neutral-soft-hover);
+}
+
+.nusa-progress--sm .nusa-progress__track {
+  height: 0.25rem;
+}
+
+.nusa-progress__bar {
+  height: 100%;
+  border-radius: inherit;
+  background: var(--nusa-progress-fill);
+  transition: width var(--nusa-motion-duration-slow) var(--nusa-motion-easing-standard);
+}
+
+.nusa-progress__track--indeterminate .nusa-progress__bar {
+  position: absolute;
+  width: 40%;
+  animation: nusa-progress-slide 1.4s var(--nusa-motion-easing-standard) infinite;
+}
+
+@keyframes nusa-progress-slide {
+  from {
+    inset-inline-start: -40%;
+  }
+  to {
+    inset-inline-start: 100%;
+  }
+}
+
+/* Skeleton --------------------------------------------------------------- */
+
+.nusa-skeleton {
+  display: block;
+  border-radius: var(--nusa-radius-sm);
+  background: linear-gradient(
+      90deg,
+      transparent 0%,
+      var(--nusa-color-skeleton-highlight) 50%,
+      transparent 100%
+    )
+    var(--nusa-color-skeleton-base);
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  animation: nusa-skeleton-shimmer 1.6s linear infinite;
+}
+
+.nusa-skeleton--text {
+  width: 100%;
+  height: 0.75em;
+  margin-block: calc((1lh - 0.75em) / 2);
+}
+
+.nusa-skeleton--rect {
+  width: 100%;
+  height: 6rem;
+  border-radius: var(--nusa-radius-md);
+}
+
+.nusa-skeleton--circle {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: var(--nusa-radius-full);
+}
+
+@keyframes nusa-skeleton-shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nusa-skeleton {
+    animation: none;
+    background: var(--nusa-color-skeleton-base);
+  }
+  .nusa-progress__bar {
+    transition: none;
+  }
+  .nusa-progress__track--indeterminate .nusa-progress__bar {
+    animation-duration: 4s;
+  }
+}

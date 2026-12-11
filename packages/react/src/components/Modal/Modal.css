@@ -1,0 +1,147 @@
+.nusa-modal {
+  --nusa-modal-width: 35rem;
+
+  width: min(100vw - 2 * var(--nusa-space-4), var(--nusa-modal-width));
+  max-width: none;
+  max-height: min(100dvh - 2 * var(--nusa-space-6), 48rem);
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: var(--nusa-radius-container);
+  background: var(--nusa-color-surface-overlay);
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-body-md);
+  box-shadow: var(--nusa-elevation-overlay);
+}
+
+.nusa-modal--sm {
+  --nusa-modal-width: 25rem;
+}
+.nusa-modal--lg {
+  --nusa-modal-width: 50rem;
+}
+
+.nusa-modal[open] {
+  display: flex;
+  animation: nusa-modal-in var(--nusa-motion-duration-moderate) var(--nusa-motion-easing-enter);
+}
+
+.nusa-modal::backdrop {
+  background: var(--nusa-color-scrim);
+  animation: nusa-modal-fade var(--nusa-motion-duration-moderate) var(--nusa-motion-easing-enter);
+}
+
+/* Stop the page behind from scrolling while a modal is open. */
+html:has(.nusa-modal[open]) {
+  overflow: hidden;
+}
+
+.nusa-modal__surface {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+}
+
+.nusa-modal__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--nusa-space-4);
+  padding: var(--nusa-space-5) var(--nusa-space-6) var(--nusa-space-2);
+}
+
+.nusa-modal__title {
+  margin: 0;
+  padding-block: var(--nusa-space-1);
+  font: var(--nusa-text-heading-md);
+  letter-spacing: var(--nusa-text-heading-md-letter-spacing);
+}
+
+.nusa-modal__close {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--nusa-space-2));
+}
+
+.nusa-modal__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: var(--nusa-space-4);
+  min-height: 0;
+  padding: var(--nusa-space-2) var(--nusa-space-6) var(--nusa-space-6);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+.nusa-modal__description {
+  margin: 0;
+  color: var(--nusa-color-text-secondary);
+}
+
+.nusa-modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: var(--nusa-space-2);
+  padding: var(--nusa-space-4) var(--nusa-space-6);
+  border-top: var(--nusa-border-width-thin) solid var(--nusa-color-border-subtle);
+}
+
+@keyframes nusa-modal-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.5rem) scale(0.98);
+  }
+}
+
+@keyframes nusa-modal-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes nusa-modal-sheet-in {
+  from {
+    transform: translateY(100%);
+  }
+}
+
+/* Phones: dock to the bottom edge as a sheet, within reach of the thumb. */
+@media (max-width: 479.98px) {
+  .nusa-modal {
+    width: 100%;
+    max-height: calc(100dvh - var(--nusa-space-10));
+    margin: auto 0 0;
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  .nusa-modal[open] {
+    animation-name: nusa-modal-sheet-in;
+    animation-duration: var(--nusa-motion-duration-slow);
+  }
+
+  .nusa-modal__header,
+  .nusa-modal__body {
+    padding-inline: var(--nusa-space-4);
+  }
+
+  .nusa-modal__footer {
+    flex-direction: column-reverse;
+    padding: var(--nusa-space-4);
+    padding-bottom: max(var(--nusa-space-4), env(safe-area-inset-bottom));
+  }
+
+  .nusa-modal__footer > * {
+    width: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nusa-modal[open],
+  .nusa-modal::backdrop {
+    animation: none;
+  }
+}

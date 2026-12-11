@@ -1,0 +1,158 @@
+/*
+ * Responsive layout primitives.
+ *
+ * Responsive props arrive as custom properties (--nusa-l-gap, --nusa-l-gap-md, …). Each media
+ * query below picks the most specific one available, falling back to smaller breakpoints —
+ * mobile first, no JavaScript. The inputs are reset to `initial` on every layout element so
+ * values never leak from a parent Stack/Grid into a nested one.
+ *
+ * Breakpoints mirror @nusa/tokens `breakpoint.*` (media queries cannot read custom properties);
+ * a unit test keeps the two in sync.
+ */
+
+.nusa-stack,
+.nusa-grid {
+  --nusa-l-gap: initial;
+  --nusa-l-gap-sm: initial;
+  --nusa-l-gap-md: initial;
+  --nusa-l-gap-lg: initial;
+  --nusa-l-gap-xl: initial;
+  --nusa-l-gap-2xl: initial;
+  --nusa-l-dir: initial;
+  --nusa-l-dir-sm: initial;
+  --nusa-l-dir-md: initial;
+  --nusa-l-dir-lg: initial;
+  --nusa-l-dir-xl: initial;
+  --nusa-l-dir-2xl: initial;
+  --nusa-l-cols: initial;
+  --nusa-l-cols-sm: initial;
+  --nusa-l-cols-md: initial;
+  --nusa-l-cols-lg: initial;
+  --nusa-l-cols-xl: initial;
+  --nusa-l-cols-2xl: initial;
+  --nusa-l-min: initial;
+
+  --nusa-l-gap-now: var(--nusa-l-gap, 0px);
+  --nusa-l-dir-now: var(--nusa-l-dir, column);
+  --nusa-l-cols-now: var(--nusa-l-cols, 1);
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  gap: var(--nusa-l-gap-now);
+  list-style: none;
+}
+
+.nusa-stack {
+  display: flex;
+  flex-direction: var(--nusa-l-dir-now);
+}
+
+.nusa-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--nusa-l-cols-now), minmax(0, 1fr));
+}
+
+.nusa-grid--auto {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--nusa-l-min, 16rem)), 1fr));
+}
+
+@media (min-width: 480px) {
+  .nusa-stack,
+  .nusa-grid {
+    --nusa-l-gap-now: var(--nusa-l-gap-sm, var(--nusa-l-gap, 0px));
+    --nusa-l-dir-now: var(--nusa-l-dir-sm, var(--nusa-l-dir, column));
+    --nusa-l-cols-now: var(--nusa-l-cols-sm, var(--nusa-l-cols, 1));
+  }
+}
+
+@media (min-width: 768px) {
+  .nusa-stack,
+  .nusa-grid {
+    --nusa-l-gap-now: var(--nusa-l-gap-md, var(--nusa-l-gap-sm, var(--nusa-l-gap, 0px)));
+    --nusa-l-dir-now: var(--nusa-l-dir-md, var(--nusa-l-dir-sm, var(--nusa-l-dir, column)));
+    --nusa-l-cols-now: var(--nusa-l-cols-md, var(--nusa-l-cols-sm, var(--nusa-l-cols, 1)));
+  }
+}
+
+@media (min-width: 1024px) {
+  .nusa-stack,
+  .nusa-grid {
+    --nusa-l-gap-now: var(
+      --nusa-l-gap-lg,
+      var(--nusa-l-gap-md, var(--nusa-l-gap-sm, var(--nusa-l-gap, 0px)))
+    );
+    --nusa-l-dir-now: var(
+      --nusa-l-dir-lg,
+      var(--nusa-l-dir-md, var(--nusa-l-dir-sm, var(--nusa-l-dir, column)))
+    );
+    --nusa-l-cols-now: var(
+      --nusa-l-cols-lg,
+      var(--nusa-l-cols-md, var(--nusa-l-cols-sm, var(--nusa-l-cols, 1)))
+    );
+  }
+}
+
+@media (min-width: 1280px) {
+  .nusa-stack,
+  .nusa-grid {
+    --nusa-l-gap-now: var(
+      --nusa-l-gap-xl,
+      var(--nusa-l-gap-lg, var(--nusa-l-gap-md, var(--nusa-l-gap-sm, var(--nusa-l-gap, 0px))))
+    );
+    --nusa-l-dir-now: var(
+      --nusa-l-dir-xl,
+      var(--nusa-l-dir-lg, var(--nusa-l-dir-md, var(--nusa-l-dir-sm, var(--nusa-l-dir, column))))
+    );
+    --nusa-l-cols-now: var(
+      --nusa-l-cols-xl,
+      var(--nusa-l-cols-lg, var(--nusa-l-cols-md, var(--nusa-l-cols-sm, var(--nusa-l-cols, 1))))
+    );
+  }
+}
+
+@media (min-width: 1536px) {
+  .nusa-stack,
+  .nusa-grid {
+    --nusa-l-gap-now: var(
+      --nusa-l-gap-2xl,
+      var(
+        --nusa-l-gap-xl,
+        var(--nusa-l-gap-lg, var(--nusa-l-gap-md, var(--nusa-l-gap-sm, var(--nusa-l-gap, 0px))))
+      )
+    );
+    --nusa-l-dir-now: var(
+      --nusa-l-dir-2xl,
+      var(
+        --nusa-l-dir-xl,
+        var(--nusa-l-dir-lg, var(--nusa-l-dir-md, var(--nusa-l-dir-sm, var(--nusa-l-dir, column))))
+      )
+    );
+    --nusa-l-cols-now: var(
+      --nusa-l-cols-2xl,
+      var(
+        --nusa-l-cols-xl,
+        var(--nusa-l-cols-lg, var(--nusa-l-cols-md, var(--nusa-l-cols-sm, var(--nusa-l-cols, 1))))
+      )
+    );
+  }
+}
+
+/* Divider ---------------------------------------------------------------- */
+
+.nusa-divider {
+  flex: none;
+  align-self: stretch;
+  height: 0;
+  margin: 0;
+  border: 0;
+  border-top: var(--nusa-border-width-thin) solid var(--nusa-color-border-subtle);
+}
+
+.nusa-divider--vertical {
+  width: 0;
+  height: auto;
+  min-height: 1em;
+  border-top: 0;
+  border-inline-start: var(--nusa-border-width-thin) solid var(--nusa-color-border-subtle);
+}

@@ -1,0 +1,71 @@
+.nusa-card {
+  display: block;
+  min-width: 0;
+  margin: 0;
+  padding: var(--nusa-space-4);
+  border: var(--nusa-border-width-thin) solid var(--nusa-color-border-default);
+  border-radius: var(--nusa-radius-container);
+  background: var(--nusa-color-surface-raised);
+  color: var(--nusa-color-text-primary);
+  font: var(--nusa-text-body-md);
+  text-align: start;
+  text-decoration: none;
+}
+
+.nusa-card--elevated {
+  border-color: var(--nusa-color-border-subtle);
+  box-shadow: var(--nusa-elevation-raised);
+}
+
+.nusa-card--filled {
+  border-color: transparent;
+  background: var(--nusa-color-surface-sunken);
+}
+
+.nusa-card--pad-none {
+  padding: 0;
+}
+.nusa-card--pad-sm {
+  padding: var(--nusa-space-3);
+}
+.nusa-card--pad-lg {
+  padding: var(--nusa-space-6);
+}
+
+/* More room once the screen affords it. */
+@media (min-width: 768px) {
+  .nusa-card--pad-md {
+    padding: var(--nusa-space-6);
+  }
+  .nusa-card--pad-lg {
+    padding: var(--nusa-space-8);
+  }
+}
+
+.nusa-card--interactive {
+  width: 100%;
+  cursor: pointer;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    box-shadow var(--nusa-motion-duration-moderate) var(--nusa-motion-easing-standard),
+    border-color var(--nusa-motion-duration-moderate) var(--nusa-motion-easing-standard);
+}
+
+@media (hover: hover) {
+  .nusa-card--interactive:hover {
+    border-color: var(--nusa-color-border-strong);
+    box-shadow: var(--nusa-elevation-floating);
+  }
+}
+
+.nusa-card--interactive:focus-visible {
+  outline: var(--nusa-border-width-thick) solid var(--nusa-color-border-focus);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nusa-card--interactive {
+    transition: none;
+  }
+}

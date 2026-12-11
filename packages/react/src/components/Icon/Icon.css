@@ -1,0 +1,17 @@
+.nusa-icon {
+  display: inline-block;
+  flex: none;
+  width: var(--nusa-size-icon-md);
+  height: var(--nusa-size-icon-md);
+  vertical-align: middle;
+}
+
+.nusa-icon--sm {
+  width: var(--nusa-size-icon-sm);
+  height: var(--nusa-size-icon-sm);
+}
+
+.nusa-icon--lg {
+  width: var(--nusa-size-icon-lg);
+  height: var(--nusa-size-icon-lg);
+}
