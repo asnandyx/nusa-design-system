@@ -19,7 +19,7 @@ export interface ThemeProviderProps extends HTMLAttributes<HTMLDivElement>, Part
   surface?: boolean;
 }
 
-const DEFAULT_THEME: Theme = { brand: 'nusa', colorMode: 'light', density: 'default' };
+const DEFAULT_THEME: Theme = { brand: 'erp', colorMode: 'light', density: 'default' };
 const ThemeContext = createContext<Theme>(DEFAULT_THEME);
 
 /** Read the brand, colour mode and density of the nearest `ThemeProvider`. */
@@ -27,7 +27,7 @@ export const useTheme = (): Theme => useContext(ThemeContext);
 
 /**
  * Scopes brand, colour mode and density for everything inside it. Scopes nest: a dark,
- * `lagoon`-branded panel can live inside a light, `nusa`-branded page.
+ * `rme`-branded panel can live inside a light, `erp`-branded page.
  *
  * Unset props inherit from the parent provider.
  */

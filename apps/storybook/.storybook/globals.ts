@@ -13,7 +13,7 @@ export interface NusaGlobals {
   density: 'default' | 'compact';
 }
 
-export const initialGlobals: NusaGlobals = { brand: 'nusa', theme: 'light', density: 'default' };
+export const initialGlobals: NusaGlobals = { brand: 'erp', theme: 'light', density: 'default' };
 
 let current: NusaGlobals = { ...initialGlobals };
 const listeners = new Set<() => void>();

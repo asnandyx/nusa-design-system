@@ -359,8 +359,33 @@
 
 /* MDX wraps multi-line text children in <p>; inside our blocks that is just text. */
 .nds-hero p,
-.nds-card-grid p {
+.nds-card-grid p,
+.nds-principles p {
   margin: 0;
+}
+
+.nds-principles {
+  margin-block: var(--nusa-space-4) var(--nusa-space-10);
+  border: var(--nusa-border-width-thin) solid var(--nusa-color-border-default);
+  border-radius: var(--nusa-radius-xl);
+}
+
+.nds-principle {
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) minmax(0, 1fr);
+  gap: var(--nusa-space-2) var(--nusa-space-6);
+  padding: var(--nusa-space-4) var(--nusa-space-5);
+  border-bottom: var(--nusa-border-width-thin) solid var(--nusa-color-border-subtle);
+}
+
+.nds-principle:last-child {
+  border-bottom: 0;
+}
+
+@media (max-width: 599.98px) {
+  .nds-principle {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .nds-hero {

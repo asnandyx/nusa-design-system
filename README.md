@@ -11,8 +11,8 @@ A multi-brand, cross-platform enterprise design system, documented in Storybook.
 - **Accessible** — WCAG 2.2 AA is the target. Colour contrast is unit-tested for every brand and
   theme on every build.
 
-> "Nusa" and the sample brands (`lagoon`, `ember`, `orchid`) are placeholders. Rename them to your
-> own products — see [Renaming](#renaming).
+Nusa serves three products, each with its own brand: `erp` (ink blue, the default), `hris`
+(plum) and `rme` (tosca). They share one typeface (IBM Plex), one shape and one set of greys.
 
 ## Quick start
 
@@ -71,7 +71,7 @@ tokens/*.json ──build──▶ dist/css/tokens.css ──▶ @nusa/react com
 
 Tokens have three tiers, and components only use the last one:
 
-1. **Primitives** — `color.indigo.600`, `space.4`, `radius.lg`
+1. **Primitives** — `color.ink.600`, `space.4`, `radius.lg`
 2. **Brand** — `color.brand.*` points at one primitive hue (plus optional radius / font overrides)
 3. **Semantic** — `color.fill.brand.strong`, `color.text.secondary`, `color.border.focus`, each
    with a light and a dark value
@@ -79,14 +79,14 @@ Tokens have three tiers, and components only use the last one:
 On the web, three data attributes switch everything at runtime:
 
 ```html
-<html data-brand="nusa" data-theme="auto" data-density="default"></html>
+<html data-brand="erp" data-theme="auto" data-density="default"></html>
 ```
 
 ## Common tasks
 
 ### Add a brand for a new product
 
-1. Copy `packages/tokens/tokens/brand/lagoon.json` to `<your-brand>.json` and point
+1. Copy `packages/tokens/tokens/brand/hris.json` to `<your-brand>.json` and point
    `color.brand.*` at the hue you want. Optionally override `radius.control`,
    `radius.container` and `font.family.heading`.
 2. `pnpm build:tokens`
@@ -107,12 +107,6 @@ tests and the Storybook toolbar. If the hue is not in the palette yet, add it to
 
 Each platform is one formatter function in `packages/tokens/scripts/build.mjs`. They all receive
 the same resolved token list.
-
-### Renaming
-
-Search and replace `nusa` / `Nusa` / `@nusa` across the repository (package names, the CSS
-prefix `--nusa-` / `.nusa-`, `PREFIX` in `scripts/build.mjs`), rename
-`tokens/brand/nusa.json` and update `DEFAULT_BRAND`.
 
 ## Releasing
 

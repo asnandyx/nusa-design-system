@@ -25,7 +25,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIST = path.join(ROOT, 'dist');
 
 export const PREFIX = 'nusa';
-export const DEFAULT_BRAND = 'nusa';
+export const DEFAULT_BRAND = 'erp';
 export const MODES = ['light', 'dark'];
 const BASE_FONT_SIZE = 16;
 /** Token groups that become rem on the web so they follow the user's font-size preference. */

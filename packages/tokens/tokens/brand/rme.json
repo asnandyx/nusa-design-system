@@ -1,0 +1,41 @@
+{
+  "$description": "RME (electronic medical records). Tosca accent, clear of every status colour.",
+  "color": {
+    "brand": {
+      "$type": "color",
+      "50": {
+        "$value": "{color.tosca.50}"
+      },
+      "100": {
+        "$value": "{color.tosca.100}"
+      },
+      "200": {
+        "$value": "{color.tosca.200}"
+      },
+      "300": {
+        "$value": "{color.tosca.300}"
+      },
+      "400": {
+        "$value": "{color.tosca.400}"
+      },
+      "500": {
+        "$value": "{color.tosca.500}"
+      },
+      "600": {
+        "$value": "{color.tosca.600}"
+      },
+      "700": {
+        "$value": "{color.tosca.700}"
+      },
+      "800": {
+        "$value": "{color.tosca.800}"
+      },
+      "900": {
+        "$value": "{color.tosca.900}"
+      },
+      "950": {
+        "$value": "{color.tosca.950}"
+      }
+    }
+  }
+}

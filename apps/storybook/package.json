@@ -10,9 +10,8 @@
     "test": "echo \"@nusa/storybook: no tests\""
   },
   "dependencies": {
-    "@fontsource-variable/inter": "^5.3.0",
-    "@fontsource-variable/jetbrains-mono": "^5.3.0",
-    "@fontsource-variable/plus-jakarta-sans": "^5.3.0",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "@fontsource/ibm-plex-sans": "^5.3.1",
     "@nusa/react": "workspace:^",
     "@nusa/tokens": "workspace:^",
     "react": "^19.3.1",

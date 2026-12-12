@@ -1,6 +1,10 @@
-import '@fontsource-variable/inter';
-import '@fontsource-variable/plus-jakarta-sans';
-import '@fontsource-variable/jetbrains-mono';
+// Latin subset only: this Storybook is written in English and Indonesian.
+import '@fontsource/ibm-plex-sans/latin-400.css';
+import '@fontsource/ibm-plex-sans/latin-500.css';
+import '@fontsource/ibm-plex-sans/latin-600.css';
+import '@fontsource/ibm-plex-sans/latin-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-500.css';
 import '@nusa/tokens/css';
 import './preview.css';
 
@@ -9,11 +13,13 @@ import type { Preview } from '@storybook/react-vite';
 import { useSyncExternalStore } from 'react';
 import type { ComponentProps } from 'react';
 import { ThemeProvider } from '@nusa/react';
-import { brands } from '@nusa/tokens';
+import { brands, defaultBrand } from '@nusa/tokens';
 import { getGlobals, initialGlobals, subscribe, syncGlobals } from './globals';
 import { dark, light } from './sbTheme';
 
-const title = (value: string) => value[0]!.toUpperCase() + value.slice(1);
+/** Product brands are acronyms (ERP, HRIS, RME); anything longer is shown capitalised. */
+const brandName = (brand: string) =>
+  brand.length <= 4 ? brand.toUpperCase() : brand[0]!.toUpperCase() + brand.slice(1);
 
 /** The docs chrome (headings, tables, code blocks) follows the theme switch too. */
 function ThemedDocsContainer(props: ComponentProps<typeof DocsContainer>) {
@@ -35,7 +41,7 @@ const preview: Preview = {
         dynamicTitle: true,
         items: brands.map((brand) => ({
           value: brand,
-          title: brand === 'nusa' ? 'Nusa (default)' : title(brand),
+          title: brand === defaultBrand ? `${brandName(brand)} (default)` : brandName(brand),
         })),
       },
     },
@@ -135,6 +141,7 @@ const preview: Preview = {
             'Cross-platform tokens',
             'Responsive design',
             'Accessibility',
+            'Governance',
           ],
           'Foundations',
           [

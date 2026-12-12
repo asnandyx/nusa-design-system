@@ -47,3 +47,12 @@ body {
 .sbdocs :not(pre) > code {
   font-family: var(--nusa-font-family-mono);
 }
+
+/* Phones: a wide docs table scrolls inside itself instead of making the whole page scroll. */
+@media (max-width: 767.98px) {
+  .sbdocs table:not(.nds-table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+  }
+}
