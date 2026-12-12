@@ -58,9 +58,7 @@ const PAIRS = [
 
 describe('token build', () => {
   it('emits every brand and both modes', () => {
-    expect(docs.brands.map((b) => b.name)).toEqual(
-      expect.arrayContaining(['nusa', 'lagoon', 'ember', 'orchid']),
-    );
+    expect(docs.brands.map((b) => b.name)).toEqual(['erp', 'hris', 'rme']);
     expect(docs.modes).toEqual(['light', 'dark']);
   });
 

@@ -14,7 +14,7 @@ function Sample({ title }: { title: string }) {
     <Card>
       <Stack gap="4">
         <Stack direction="row" justify="between" align="center" gap="3">
-          <Heading level={3} size="sm" style={{ textTransform: 'capitalize' }}>
+          <Heading level={3} size="sm" style={{ textTransform: 'uppercase' }}>
             {title}
           </Heading>
           <Badge tone="brand">Brand</Badge>
@@ -48,7 +48,7 @@ type Story = StoryObj<typeof meta>;
 
 /** Use the controls below — this scope ignores the toolbar and follows its own props. */
 export const Default: Story = {
-  args: { brand: 'lagoon', colorMode: 'dark', density: 'default', surface: true },
+  args: { brand: 'rme', colorMode: 'dark', density: 'default', surface: true },
   render: (args) => (
     <ThemeProvider
       {...args}
@@ -64,8 +64,9 @@ export const Default: Story = {
 };
 
 /**
- * The same markup under every brand: only `data-brand` changes. Accent colour, corner radius and
- * even the heading typeface are brand decisions; spacing, type scale and behaviour are shared.
+ * The same markup under every product brand: only `data-brand` changes. The three products share
+ * one typeface and one shape and differ by accent colour, so people always know which one they
+ * are in. A brand can also restyle corner radius and typeface when a product needs it.
  */
 export const EveryBrand: Story = {
   render: () => (

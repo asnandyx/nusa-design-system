@@ -58,7 +58,7 @@ import { themes } from '@nusa/tokens/react-native';
 import { useColorScheme, Text, View } from 'react-native';
 
 export function Banner() {
-  const t = themes.nusa[useColorScheme() === 'dark' ? 'dark' : 'light'];
+  const t = themes.erp[useColorScheme() === 'dark' ? 'dark' : 'light'];
   return (
     <View style={{ padding: t.space[4], borderRadius: t.radius.container, backgroundColor: t.color.fill.brand.soft }}>
       <Text style={[t.text.body.md, { color: t.color.text.brand }]}>Welcome back</Text>
@@ -78,10 +78,10 @@ struct Banner: View {
   var body: some View {
     let dark = scheme == .dark
     Text("Welcome back")
-      .foregroundColor(dark ? NusaDarkTokens.colorTextBrand : NusaLightTokens.colorTextBrand)
-      .padding(NusaLightTokens.space4)
-      .background(dark ? NusaDarkTokens.colorFillBrandSoft : NusaLightTokens.colorFillBrandSoft)
-      .cornerRadius(NusaLightTokens.radiusContainer)
+      .foregroundColor(dark ? ErpDarkTokens.colorTextBrand : ErpLightTokens.colorTextBrand)
+      .padding(ErpLightTokens.space4)
+      .background(dark ? ErpDarkTokens.colorFillBrandSoft : ErpLightTokens.colorFillBrandSoft)
+      .cornerRadius(ErpLightTokens.radiusContainer)
   }
 }
 ```
@@ -89,21 +89,21 @@ struct Banner: View {
 ## Android (Jetpack Compose)
 
 ```kotlin
-import com.nusa.tokens.NusaDarkTokens
-import com.nusa.tokens.NusaLightTokens
+import com.nusa.tokens.ErpDarkTokens
+import com.nusa.tokens.ErpLightTokens
 
 @Composable
 fun Banner() {
   val dark = isSystemInDarkTheme()
   Text(
     text = "Welcome back",
-    color = if (dark) NusaDarkTokens.colorTextBrand else NusaLightTokens.colorTextBrand,
+    color = if (dark) ErpDarkTokens.colorTextBrand else ErpLightTokens.colorTextBrand,
     modifier = Modifier
       .background(
-        if (dark) NusaDarkTokens.colorFillBrandSoft else NusaLightTokens.colorFillBrandSoft,
-        RoundedCornerShape(NusaLightTokens.radiusContainer),
+        if (dark) ErpDarkTokens.colorFillBrandSoft else ErpLightTokens.colorFillBrandSoft,
+        RoundedCornerShape(ErpLightTokens.radiusContainer),
       )
-      .padding(NusaLightTokens.space4),
+      .padding(ErpLightTokens.space4),
   )
 }
 ```
@@ -118,10 +118,10 @@ Each brand has its own resource folder. Point a product flavor at it, and Androi
 android {
   flavorDimensions += "brand"
   productFlavors {
-    create("lagoon") { dimension = "brand" }
+    create("hris") { dimension = "brand" }
   }
-  sourceSets.getByName("lagoon") {
-    res.srcDir("../node_modules/@nusa/tokens/dist/android/lagoon/res")
+  sourceSets.getByName("hris") {
+    res.srcDir("../node_modules/@nusa/tokens/dist/android/hris/res")
   }
 }
 ```

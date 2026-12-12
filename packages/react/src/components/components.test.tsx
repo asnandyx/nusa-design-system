@@ -321,18 +321,18 @@ describe('Theming and layout', () => {
 
   it('writes all three attributes and nested scopes inherit unset values', () => {
     render(
-      <ThemeProvider brand="lagoon" colorMode="dark" data-testid="outer">
+      <ThemeProvider brand="hris" colorMode="dark" data-testid="outer">
         <ThemeProvider density="compact" data-testid="inner">
           <Probe />
         </ThemeProvider>
       </ThemeProvider>,
     );
-    expect(screen.getByTestId('outer')).toHaveAttribute('data-brand', 'lagoon');
+    expect(screen.getByTestId('outer')).toHaveAttribute('data-brand', 'hris');
     const inner = screen.getByTestId('inner');
-    expect(inner).toHaveAttribute('data-brand', 'lagoon');
+    expect(inner).toHaveAttribute('data-brand', 'hris');
     expect(inner).toHaveAttribute('data-theme', 'dark');
     expect(inner).toHaveAttribute('data-density', 'compact');
-    expect(screen.getByTestId('probe')).toHaveTextContent('lagoon/dark/compact');
+    expect(screen.getByTestId('probe')).toHaveTextContent('hris/dark/compact');
   });
 
   it('turns responsive props into per-breakpoint custom properties', () => {

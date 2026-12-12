@@ -1,0 +1,41 @@
+{
+  "$description": "ERP: finance, purchasing, inventory. Ink-blue accent. The default brand.",
+  "color": {
+    "brand": {
+      "$type": "color",
+      "50": {
+        "$value": "{color.ink.50}"
+      },
+      "100": {
+        "$value": "{color.ink.100}"
+      },
+      "200": {
+        "$value": "{color.ink.200}"
+      },
+      "300": {
+        "$value": "{color.ink.300}"
+      },
+      "400": {
+        "$value": "{color.ink.400}"
+      },
+      "500": {
+        "$value": "{color.ink.500}"
+      },
+      "600": {
+        "$value": "{color.ink.600}"
+      },
+      "700": {
+        "$value": "{color.ink.700}"
+      },
+      "800": {
+        "$value": "{color.ink.800}"
+      },
+      "900": {
+        "$value": "{color.ink.900}"
+      },
+      "950": {
+        "$value": "{color.ink.950}"
+      }
+    }
+  }
+}

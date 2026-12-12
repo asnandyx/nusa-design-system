@@ -211,7 +211,7 @@ const SPECIMEN: Record<string, string> = {
   heading: 'Design once, ship everywhere',
   body: 'Tokens are the single source of truth for colour, type, spacing, shape and motion.',
   label: 'Save changes',
-  code: 'const theme = themes.nusa.light;',
+  code: 'const theme = themes.erp.light;',
 };
 
 /** Every text style, rendered with its own token. */

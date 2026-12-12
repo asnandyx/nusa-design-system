@@ -11,9 +11,8 @@ A multi-brand, cross-platform enterprise design system, documented in Storybook.
 - **Accessible** — WCAG 2.2 AA is the target. Colour contrast is unit-tested for every brand and
   theme on every build.
 
-> The sample brands (`lagoon`, `ember`, `orchid`) are placeholders that show the range of the
-> system. Replace them with your own products — see
-> [Add a brand for a new product](#add-a-brand-for-a-new-product).
+Nusa serves three products, each with its own brand: `erp` (ink blue, the default), `hris`
+(plum) and `rme` (tosca). They share one typeface (IBM Plex), one shape and one set of greys.
 
 ## Quick start
 
@@ -72,7 +71,7 @@ tokens/*.json ──build──▶ dist/css/tokens.css ──▶ @nusa/react com
 
 Tokens have three tiers, and components only use the last one:
 
-1. **Primitives** — `color.indigo.600`, `space.4`, `radius.lg`
+1. **Primitives** — `color.ink.600`, `space.4`, `radius.lg`
 2. **Brand** — `color.brand.*` points at one primitive hue (plus optional radius / font overrides)
 3. **Semantic** — `color.fill.brand.strong`, `color.text.secondary`, `color.border.focus`, each
    with a light and a dark value
@@ -80,14 +79,14 @@ Tokens have three tiers, and components only use the last one:
 On the web, three data attributes switch everything at runtime:
 
 ```html
-<html data-brand="nusa" data-theme="auto" data-density="default"></html>
+<html data-brand="erp" data-theme="auto" data-density="default"></html>
 ```
 
 ## Common tasks
 
 ### Add a brand for a new product
 
-1. Copy `packages/tokens/tokens/brand/lagoon.json` to `<your-brand>.json` and point
+1. Copy `packages/tokens/tokens/brand/hris.json` to `<your-brand>.json` and point
    `color.brand.*` at the hue you want. Optionally override `radius.control`,
    `radius.container` and `font.family.heading`.
 2. `pnpm build:tokens`

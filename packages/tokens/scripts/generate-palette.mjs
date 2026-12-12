@@ -2,7 +2,7 @@
  * Generates the primitive colour palette (tokens/base/color.palette.json).
  *
  * Every hue is built on the SAME perceptual lightness ramp in OKLCH. That is what makes the
- * system multi-brand safe: swapping `color.brand.*` from indigo to teal or orange keeps the
+ * system multi-brand safe: swapping `color.brand.*` from ink to plum or tosca keeps the
  * contrast of every semantic pairing intact, because step 600 of any hue is as dark as step 600
  * of any other hue.
  *
@@ -61,7 +61,6 @@ const CHROMA_CURVES = {
 /** Hue angle + peak chroma for every chromatic palette. Add a hue here to add a palette. */
 const HUES = {
   blue: { h: 252, c: 0.19 },
-  indigo: { h: 276, c: 0.21 },
   violet: { h: 302, c: 0.21 },
   pink: { h: 354, c: 0.2 },
   red: { h: 25, c: 0.2 },
@@ -69,11 +68,16 @@ const HUES = {
   amber: { h: 82, c: 0.17, curve: 'light' },
   green: { h: 152, c: 0.15 },
   teal: { h: 192, c: 0.12 },
+  // Product accents. They stay clear of red, amber and green, which always mean status.
+  ink: { h: 262, c: 0.15 }, // ERP
+  plum: { h: 305, c: 0.15 }, // HRIS
+  tosca: { h: 200, c: 0.1 }, // RME
 };
 
-/** Neutrals carry a faint cool tint so greys sit comfortably next to the brand hues. */
+/** Neutrals are a blue-tinted grey ("ink on paper"), a little stronger than a plain cool grey. */
 const NEUTRAL = {
-  h: 265,
+  h: 255,
+  tint: 1.25, // multiplies the chroma of every step below
   steps: {
     0: [1, 0],
     50: [0.985, 0.003],
@@ -101,7 +105,7 @@ const color = {
 
 color.neutral = {};
 for (const [step, [l, c]] of Object.entries(NEUTRAL.steps)) {
-  color.neutral[step] = { $value: toHex(l, c, NEUTRAL.h) };
+  color.neutral[step] = { $value: toHex(l, c * NEUTRAL.tint, NEUTRAL.h) };
 }
 
 for (const [name, { h, c, curve = 'default' }] of Object.entries(HUES)) {

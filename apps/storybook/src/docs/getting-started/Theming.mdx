@@ -11,12 +11,17 @@ works with any framework and costs no JavaScript at runtime.
 
 | Attribute | Values | Controls |
 | --- | --- | --- |
-| `data-brand` | `nusa`, `lagoon`, `ember`, `orchid` | Accent palette, corner radius, heading typeface |
+| `data-brand` | `erp`, `hris`, `rme` | Which product this is. Sets the accent palette; a brand may also restyle corner radius and typeface |
 | `data-theme` | `light`, `dark`, `auto` | Semantic colours and shadows. `auto` follows the operating system |
 | `data-density` | `default`, `compact` | Height of buttons, inputs and other controls |
 
-`lagoon`, `ember` and `orchid` are **sample brands** that show the range of the system. Replace
-them with your own products.
+The three products are one family: they share a typeface, a shape and a set of greys, and differ
+by accent colour, so people always know which product they are in. The accents are ink blue
+(ERP), plum (HRIS) and tosca (RME). Red, amber and green are never brand colours, because in
+every product they mean status — and in a medical record, red must always mean danger.
+
+Density is a product default too: ERP ships `compact` for long tables on desktop; HRIS and RME
+ship `default`, because they are used on phones and tablets.
 
 <Canvas of={ThemeStories.EveryBrand} sourceState="none" />
 
@@ -24,13 +29,13 @@ them with your own products.
 
 Tokens come in three tiers. Components only ever touch the last one.
 
-1. **Primitives** — the raw palette and scales: `color.indigo.600`, `space.4`, `radius.lg`.
+1. **Primitives** — the raw palette and scales: `color.ink.600`, `space.4`, `radius.lg`.
 2. **Brand** — `color.brand.50…950` points at one primitive hue. This is the only colour a brand chooses.
 3. **Semantic** — what a value is *for*: `color.fill.brand.strong`, `color.text.secondary`,
    `color.border.focus`. Each has a light and a dark value.
 
-Because every hue in the palette shares the same lightness ramp, step 600 of teal is as dark as
-step 600 of indigo. Swapping the brand hue therefore keeps every text/background pairing
+Because every hue in the palette shares the same lightness ramp, step 600 of tosca is as dark as
+step 600 of ink. Swapping the brand hue therefore keeps every text/background pairing
 accessible — and a test verifies it for every brand and theme on each build.
 
 The active brand palette (try the brand switch in the toolbar):
@@ -44,7 +49,7 @@ The active brand palette (try the brand switch in the toolbar):
 ```tsx
 import { ThemeProvider } from '@nusa/react';
 
-<ThemeProvider brand="lagoon" colorMode="dark" surface>
+<ThemeProvider brand="rme" colorMode="dark" surface>
   <Sidebar />
 </ThemeProvider>
 ```
@@ -55,7 +60,7 @@ Without React, put **all** the attributes you want on the same element — seman
 re-resolved on the element that carries `data-theme`:
 
 ```html
-<aside data-brand="lagoon" data-theme="dark">…</aside>
+<aside data-brand="rme" data-theme="dark">…</aside>
 ```
 
 ## Adding a brand for a new product

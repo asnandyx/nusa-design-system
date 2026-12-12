@@ -1,0 +1,41 @@
+{
+  "$description": "HRIS: people and self-service. Plum accent.",
+  "color": {
+    "brand": {
+      "$type": "color",
+      "50": {
+        "$value": "{color.plum.50}"
+      },
+      "100": {
+        "$value": "{color.plum.100}"
+      },
+      "200": {
+        "$value": "{color.plum.200}"
+      },
+      "300": {
+        "$value": "{color.plum.300}"
+      },
+      "400": {
+        "$value": "{color.plum.400}"
+      },
+      "500": {
+        "$value": "{color.plum.500}"
+      },
+      "600": {
+        "$value": "{color.plum.600}"
+      },
+      "700": {
+        "$value": "{color.plum.700}"
+      },
+      "800": {
+        "$value": "{color.plum.800}"
+      },
+      "900": {
+        "$value": "{color.plum.900}"
+      },
+      "950": {
+        "$value": "{color.plum.950}"
+      }
+    }
+  }
+}
