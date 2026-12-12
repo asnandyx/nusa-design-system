@@ -11,8 +11,9 @@ A multi-brand, cross-platform enterprise design system, documented in Storybook.
 - **Accessible** — WCAG 2.2 AA is the target. Colour contrast is unit-tested for every brand and
   theme on every build.
 
-> "Nusa" and the sample brands (`lagoon`, `ember`, `orchid`) are placeholders. Rename them to your
-> own products — see [Renaming](#renaming).
+> The sample brands (`lagoon`, `ember`, `orchid`) are placeholders that show the range of the
+> system. Replace them with your own products — see
+> [Add a brand for a new product](#add-a-brand-for-a-new-product).
 
 ## Quick start
 
@@ -107,12 +108,6 @@ tests and the Storybook toolbar. If the hue is not in the palette yet, add it to
 
 Each platform is one formatter function in `packages/tokens/scripts/build.mjs`. They all receive
 the same resolved token list.
-
-### Renaming
-
-Search and replace `nusa` / `Nusa` / `@nusa` across the repository (package names, the CSS
-prefix `--nusa-` / `.nusa-`, `PREFIX` in `scripts/build.mjs`), rename
-`tokens/brand/nusa.json` and update `DEFAULT_BRAND`.
 
 ## Releasing
 

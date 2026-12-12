@@ -135,6 +135,7 @@ const preview: Preview = {
             'Cross-platform tokens',
             'Responsive design',
             'Accessibility',
+            'Governance',
           ],
           'Foundations',
           [

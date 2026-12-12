@@ -1,5 +1,5 @@
 import { Meta } from '@storybook/addon-docs/blocks';
-import { Hero, CardGrid, LinkCard, Pillar, stats } from '../blocks';
+import { Hero, CardGrid, LinkCard, Pillar, Principle, Principles, stats } from '../blocks';
 
 <Meta title="Welcome" />
 
@@ -29,6 +29,33 @@ import { Hero, CardGrid, LinkCard, Pillar, stats } from '../blocks';
     use native semantics first.
   </Pillar>
 </CardGrid>
+
+## Design principles
+
+Five beliefs that settle trade-offs. When two good options compete, pick the one that keeps more
+of these true.
+
+<Principles>
+  <Principle title="One decision, one place" test="if you are typing a hex code or a pixel value, stop and find the token.">
+    A value is decided once, as a token, and every product inherits it. Change it there and it
+    changes everywhere.
+  </Principle>
+  <Principle title="Deliberate, not generated" test="if nobody can say why it looks this way, replace it with the system's component.">
+    Every screen is assembled from parts someone chose on purpose. Nothing ships because a tool
+    happened to produce it.
+  </Principle>
+  <Principle title="Brands change the feel, never the behaviour" test="express a product's personality through its brand tokens, not a custom component.">
+    A product owns its colour, shape and typeface. How a control works is the same in every
+    product.
+  </Principle>
+  <Principle title="Everyone, on every device" test="try it on a phone, with a keyboard, in dark mode.">
+    Accessible and responsive is the definition of done, not a later phase.
+  </Principle>
+  <Principle title="Earned in a real product" test="solve it in the product first, then propose it for the system.">
+    Nothing enters the system until a real screen needs it, and nothing stays that no product
+    uses.
+  </Principle>
+</Principles>
 
 ## Try it now
 

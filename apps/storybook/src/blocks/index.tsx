@@ -416,6 +416,41 @@ export function CardGrid({ children, min = '15rem' }: { children: ReactNode; min
   );
 }
 
+/** The list of design principles. A list, not a card grid: they are read in order, as a set. */
+export function Principles({ children }: { children: ReactNode }) {
+  return <div className="sb-unstyled nds-principles">{children}</div>;
+}
+
+/** A design principle: what we believe, and the question that settles a trade-off. */
+export function Principle({
+  title,
+  test,
+  children,
+}: {
+  title: string;
+  test: string;
+  children: ReactNode;
+}) {
+  return (
+    <div className="nds-principle">
+      <Heading level={3} size="sm">
+        {title}
+      </Heading>
+      <Stack gap="1">
+        <Text as="div" tone="secondary">
+          {children}
+        </Text>
+        <Text as="div">
+          <Text as="span" weight="semibold">
+            When in doubt:
+          </Text>{' '}
+          {test}
+        </Text>
+      </Stack>
+    </div>
+  );
+}
+
 export function Pillar({ title, children }: { title: string; children: ReactNode }) {
   return (
     <Card variant="filled">

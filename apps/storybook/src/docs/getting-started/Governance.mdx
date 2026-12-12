@@ -1,0 +1,74 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+import { Badge } from '@nusa/react';
+
+<Meta title="Getting started/Governance" />
+
+# Governance
+
+<div className="sb-unstyled" style={{ margin: '4px 0 16px' }}>
+  <Badge tone="warning">Draft · not yet agreed</Badge>
+</div>
+
+This page is a proposal for how Nusa is run. It becomes policy once the owner and the product
+champions have read it and agreed. Until then, treat it as the starting point for that
+conversation.
+
+## Roles
+
+| Role | Who | Responsible for |
+| --- | --- | --- |
+| **Owner** | One named person (to be appointed) | Direction, priorities and the final say when people disagree |
+| **Core team** | The designers and engineers who build Nusa | Tokens, components, documentation, releases, support |
+| **Champion** | One person in each product team | Bringing that product's needs to the core team and leading adoption there |
+| **Contributor** | Anyone in a product team | Proposing changes and, when agreed, building them with the core team |
+
+One owner matters more than a large team. Without a single person who can decide, each product
+drifts into its own version of the system.
+
+## Who decides what
+
+| Change | Decided by | Condition |
+| --- | --- | --- |
+| Bug fix, documentation | Core team | Reviewed by one other core member |
+| New variant or prop on an existing component | Core team | A real screen needs it |
+| New component | Owner, on the core team's recommendation | Meets the criteria below |
+| Change to a token value | Owner and the design lead | Contrast tests pass; checked in every brand and both themes |
+| New brand | Owner | The brand passes the contrast tests |
+| Breaking change | Owner | Migration notes, and one release of warning first |
+
+## What belongs in the system
+
+A component joins Nusa when all of these are true:
+
+- At least two products need it, or one needs it now and another clearly will.
+- It cannot be composed from components that already exist.
+- Its states, keyboard behaviour and accessibility notes are written down.
+- It is designed for every brand, both themes, and phone as well as desktop.
+
+Anything else stays in the product that needs it. That is not a rejection: product-specific
+components are expected, and they are the main source of future system components.
+
+## Proposing a change
+
+1. **Describe the need.** Open an issue with the screen it is for and what cannot be done today.
+   A screenshot or Figma link is enough.
+2. **Triage.** The core team and the champions review new proposals once a week and answer
+   with yes, not yet, or "keep it in the product".
+3. **Design and build.** Design it in Figma with the system's variables, then build it with
+   examples and tests. A contributor can do this with a core member as partner.
+4. **Review.** Design, code and accessibility are each reviewed before it merges.
+5. **Release.** It ships in the next scheduled release with a note in the changelog.
+
+## Releases
+
+- **Schedule:** every two weeks, so product teams can plan around it.
+- **Versions:** semantic versioning. A breaking change only ships in a major version.
+- **Status labels:** every component is `alpha`, `beta` or `stable`. Only `stable` components
+  promise not to change without warning.
+- **Deprecation:** a component or prop is marked deprecated, with its replacement named, for at
+  least one minor release before it is removed in the next major.
+
+## Getting help
+
+To be set by the owner: one support channel, and a regular open hour where any product team can
+bring a design or a question.
